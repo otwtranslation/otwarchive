@@ -2,38 +2,6 @@
 pl:
   activerecord:
     attributes:
-      archive_warning:
-        name_with_colon:
-          few: 'Ostrzeżenia:'
-          many: 'Ostrzeżenia:'
-          one: 'Ostrzeżenie:'
-      category:
-        name_with_colon:
-          few: 'Kategorie:'
-          many: 'Kategorie:'
-          one: 'Kategoria:'
-      character:
-        name_with_colon:
-          few: 'Postacie:'
-          many: 'Postacie:'
-          one: 'Postać:'
-      fandom:
-        name_with_colon:
-          few: 'Fandomy:'
-          many: 'Fandomy:'
-          one: 'Fandom:'
-      freeform:
-        name_with_colon:
-          few: 'Tagi dodatkowe:'
-          many: 'Tagi dodatkowe:'
-          one: 'Tag dodatkowy:'
-      rating:
-        name_with_colon: 'Kategoria wiekowa:'
-      relationship:
-        name_with_colon:
-          few: 'Związki:'
-          many: 'Związki:'
-          one: 'Związek:'
       work:
         chapter_total_display: Rozdziały
         summary: Streszczenie
@@ -74,33 +42,315 @@ pl:
         few: Serie
         many: Serie
         one: Seria
+  comment_mailer:
+    comment_notification_footer:
+      comment_thread:
+        html: Przejdź do wątku rozpoczynającego się od tego komentarza
+        text: 'Przejdź do wątku rozpoczynającego się od tego komentarza: %{url}'
+      last_edited: 'Ostatnia edycja: %{datetime}'
+      parent_thread:
+        html: Przejdź do wątku, w którym został utworzony ten komentarz
+        text: 'Przejdź do wątku, w którym został utworzony ten komentarz: %{url}'
+      posted: 'Opublikowano: %{datetime}'
+      read_all_comments:
+        chapter:
+          html: Przeczytaj wszystkie komentarze do Rozdziału %{position} w %{title}
+          text: 'Przeczytaj wszystkie komentarze do Rozdziału %{position} w "%{title}":
+            %{url}'
+        other:
+          html: Przeczytaj wszystkie komentarze do %{title}
+          text: 'Przeczytaj wszystkie komentarze do "%{title}": %{url}'
+        tag:
+          html: Przeczytaj wszystkie komentarze do %{tag}
+          text: 'Przeczytaj wszystkie komentarze do %{tag}: %{url}'
+      reply:
+        html: Odpowiedz na ten komentarz
+        text: 'Odpowiedz na ten komentarz: %{url}'
+      review:
+        html: Przejrzyj komentarze do %{title}
+        text: 'Przejrzyj komentarze do "%{title}": %{url}'
+      unreviewed:
+        admin_post: Komentarze do tego postu są moderowane i nie będą widoczne, dopóki
+          nie zostaną zatwierdzone.
+        work: Komentarze do tej pracy są moderowane i nie będą widoczne, dopóki nie
+          zostaną zatwierdzone przez twórcę pracy.
+        work_owner: Komentarze do tej pracy są moderowane i nie będą widoczne, dopóki
+          ich nie zatwierdzisz.
+    comment_notification:
+      chapter:
+        titled: 'Rozdziału %{position}: %{title}'
+        untitled: Rozdziału %{position}
+      content:
+        chapter:
+          html: 'Komentarz do %{chapter_link} w %{work_link} od %{pseud_link} o treści:'
+          titled_text: 'Komentarz do Rozdziału %{chapter_position}}: %{chapter_title}
+            w %{work} (%{chapter_url}) od %{pseud_link} o treści:'
+          untitled_text: 'Komentarz do Rozdziału %{chapter_position} w %{work} (%{chapter_url})
+            od %{pseud_link} o treści:'
+        other:
+          html: 'Komentarz do %{commentable_link} od %{pseud_link} o treści:'
+          text: 'Komentarz do %{title} (%{commentable_url}) od %{pseud} o treści:'
+        tag:
+          html: 'Komentarz do tagu %{tag_link} od %{pseud_link} o treści:'
+          text: 'Komentarz do tagu %{tag} (%{tag_url}) od %{pseud} o treści:'
+      subject:
+        chapter: "[%{app_name}] Komentarz do Rozdziału %{position} w %{title}"
+        other: "[%{app_name}] Komentarz do %{title}"
+        tag: "[%{app_name}] Komentarz do tagu %{name}"
+    comment_reply_notification:
+      chapter:
+        titled: 'Rozdziału %{position}: %{title}'
+        untitled: Rozdziału %{position}
+      commenter_responded:
+        html: 'Odpowiedź %{commenter_link}:'
+        text: 'Odpowiedź %{commenter}:'
+      content:
+        chapter:
+          html: 'Odpowiedź %{pseud_link} na Twój komentarz do %{chapter_link} w %{work_link}:'
+          titled_text: 'Odpowiedź %{pseud} na Twój komentarz do Rozdziału %{chapter_position}:
+            %{chapter_title} w %{work} (%{chapter_url}):'
+          untitled_text: 'Odpowiedź %{pseud} na Twój komentarz do Rozdziału %{chapter_position}
+            w %{work} (%{chapter_url}):'
+        other:
+          html: 'Odpowiedź %{pseud_link} na Twój komentarz do %{commentable_link}:'
+          text: 'Odpowiedź %{pseud} na Twój komentarz do %{title} (%{commentable_url}):'
+        tag:
+          html: 'Odpowiedź %{pseud_link} na Twój komentarz do tagu %{tag_link}:'
+          text: 'Odpowiedź %{pseud} na Twój komentarz do tagu %{tag} (%{tag_url}):'
+      subject:
+        chapter: "[%{app_name}] Odpowiedź na Twój komentarz do Rozdziału %{position}
+          w %{title}"
+        other: "[%{app_name}] Odpowiedź na Twój komentarz do %{title}"
+        tag: "[%{app_name}] Odpowiedź na Twój komentarz do tagu %{name}"
+      you_wrote: 'Twój komentarz:'
+    comment_reply_sent_notification:
+      chapter:
+        titled: 'Rozdziału %{position}: %{title}'
+        untitled: Rozdziału %{position}
+      commenter_wrote:
+        html: 'Komentarz %{commenter_link}:'
+        text: 'Komentarz %{commenter}:'
+      content:
+        chapter:
+          html: 'Twoja odpowiedź na komentarz do %{chapter_link} w %{work_link}:'
+          titled_text: 'Twoja odpowiedź na komentarz do Rozdziału %{chapter_position}:
+            %{chapter_title} w %{work} (%{chapter_url}):'
+          untitled_text: 'Twoja odpowiedź na komentarz do Rozdziału %{chapter_position}
+            w %{work} (%{chapter_url}):'
+        other:
+          html: 'Twoja odpowiedź na komentarz do %{commentable_link}:'
+          text: 'Twoja odpowiedź na komentarz do %{title} (%{commentable_url}):'
+        tag:
+          html: 'Twoja odpowiedź na komentarz do tagu %{tag_link}:'
+          text: 'Twoja odpowiedź na komentarz do tagu %{tag} (%{tag_url}):'
+      subject:
+        chapter: "[%{app_name}] Twoja odpowiedź na komentarz do Rozdziału %{position}
+          w %{title}"
+        other: "[%{app_name}] Twoja odpowiedź na komentarz do %{title}"
+        tag: "[%{app_name}] Twoja odpowiedź na komentarz do tagu %{name}"
+      you_responded: 'Twoja odpowiedź:'
+    comment_sent_notification:
+      chapter:
+        titled: 'Rozdziałem %{position}: %{title}'
+        untitled: Rozdziałem %{position}
+      content:
+        chapter:
+          html: 'Pod %{chapter_link} w %{work_link} pojawił się Twój komentarz o treści:'
+          titled_text: 'Pod Rozdziałem %{chapter_position}: %{chapter_title} w %{work}
+            (%{chapter_url}) pojawił się Twój komentarz o treści:'
+          untitled_text: 'Pod Rozdziałem %{chapter_position} w %{work} (%{chapter_url})
+            pojawił się Twój komentarz o treści:'
+        other:
+          html: 'Pod %{commentable_link} pojawił się Twój komentarz o treści:'
+          text: 'Pod %{title} (%{commentable_url}) pojawił się Twój komentarz o treści:'
+        tag:
+          html: 'Tag %{tag_link} otrzymał Twój komentarz o treści:'
+          text: 'Tag %{tag} (%{tag_url}) otrzymał Twój komentarz o treści:'
+      subject:
+        chapter: "[%{app_name}] Komentarz napisany przez Ciebie do Rozdziału %{position}
+          w %{title}"
+        other: "[%{app_name}] Komentarz napisany przez Ciebie do %{title}"
+        tag: "[%{app_name}] Komentarz napisany przez Ciebie do tagu %{name}"
+    edited_comment_notification:
+      chapter:
+        titled: 'Rozdziału %{position}: %{title}'
+        untitled: Rozdziału %{position}
+      content:
+        chapter:
+          html: 'Komentarz %{pseud_link} do %{chapter_link} w %{work_link} został
+            zmieniony:'
+          titled_text: 'Komentarz %{pseud} do Rozdziału %{chapter_position}: %{chapter_title}
+            w %{work} (%{chapter_url}) został edytowany:'
+          untitled_text: 'Komentarz %{pseud} do Rozdziału %{chapter_position} w %{work}
+            (%{chapter_url}) został edytowany:'
+        other:
+          html: 'Komentarz %{pseud_link} do %{commentable_link} został zmieniony:'
+          text: 'Komentarz %{pseud} do %{title} (%{commentable_url}) został edytowany:'
+        tag:
+          html: 'Komentarz %{pseud_link} do tagu %{tag_link} został zmieniony:'
+          text: 'Komentarz %{pseud} do tagu %{tag} (%{tag_url}) został edytowany:'
+      subject:
+        chapter: "[%{app_name}] Zedytowany komentarz do Rozdziału %{position} w %{title}"
+        other: "[%{app_name}] Zedytowany komentarz do %{title}"
+        tag: "[%{app_name}] Zedytowany komentarz do tagu %{name}"
+    edited_comment_reply_notification:
+      chapter:
+        titled: 'Rozdziału %{position}: %{title}'
+        untitled: Rozdziału %{position}
+      commenter_edited_response:
+        html: 'Odpowiedź %{commenter_link} została zmieniona na:'
+        text: 'Odpowiedź %{commenter} została zmieniona na:'
+      content:
+        chapter:
+          html: 'Odpowiedź %{pseud_link} na Twój komentarz do %{chapter_link} w %{work_link}
+            została zmieniona:'
+          titled_text: 'Odpowiedź %{pseud} na Twój komentarz do Rozdziału %{chapter_position}:
+            %{chapter_title} w %{work} (%{chapter_url}) została zmieniona:'
+          untitled_text: 'Odpowiedź %{pseud} na Twój komentarz do Rozdziału %{chapter_position}
+            w %{work} (%{chapter_url}) została zmieniona:'
+        other:
+          html: 'Odpowiedź %{pseud_link} na Twój komentarz do %{commentable_link}
+            została zmieniona:'
+          text: 'Odpowiedź %{pseud} na Twój komentarz do %{title} (%{commentable_url})
+            została zmieniona:'
+        tag:
+          html: 'Odpowiedź %{pseud_link} na Twój komentarz do tagu %{tag_link} została
+            zmieniona:'
+          text: 'Odpowiedź %{pseud} na Twój komentarz do tagu %{tag} (%{tag_url})
+            została zmieniona:'
+      subject:
+        chapter: "[%{app_name}] Zedytowana odpowiedź na Twój komentarz do Rozdziału
+          %{position} w %{title}"
+        other: "[%{app_name}] Zedytowana odpowiedź na Twój komentarz do %{title}"
+        tag: "[%{app_name}] Zedytowana odpowiedź na Twój komentarz do tagu %{name}"
+      you_wrote: 'Twój komentarz:'
+  gift_exchange_mailer:
+    assignment_default_notification:
+      assign_pinch_hitter:
+        collection_assignments_page: stronie przydzielonych zadań
+        html: Możesz przydzielić zastępstwo na %{collection_assignments_page_link}.
+        text: 'Możesz przydzielić zastępstwo na stronie przydzielonych zadań: %{collection_assignments_page_url}.'
+      defaulted_on_assignment:
+        html: "%{offer_byline} zrezygnowali z wykonania pracy dla %{request_byline}
+          w twojej wymianie prezentów %{collection_link}."
+        text: '%{offer_byline} zrezygnowali z wykonania pracy dla %{request_byline}
+          w twojej wymianie prezentów "%{collection_title}" (%{collection_url}).'
+      subject: "[%{app_name}][%{collection_title}] Rezygnacja %{offer_byline} z przydzielonego
+        zadania"
+    assignments_sent_notification:
+      all_sent_out:
+        html: Wszystkie zadania z Twojej wymiany prezentów %{collection_link} zostały
+          już wysłane.
+        text: Wszystkie zadania z Twojej wymiany prezentów "%{collection_title}" (%{collection_url})
+          zostały już wysłane.
+      subject: "[%{app_name}]: Wysłano zadania w kolekcji [%{collection_title}]"
+    invalid_signup_notification:
+      found_invalid:
+        html: Znaleźliśmy nieprawidłowe zgłoszenia w Twojej wymianie prezentów %{collection_link}.
+          Potencjalne parowania nie mogą zostać wygenerowane, dopóki nie zostaną one
+          usunięte.
+        text: Znaleźliśmy nieprawidłowe zgłoszenia w Twojej wymianie prezentów "%{collection_title}"
+          (%{collection_url}). Potencjalne parowania nie mogą zostać wygenerowane,
+          dopóki zgłoszenia te nie zostaną usunięte.
+      see_details:
+        challenge_matching_help: pomoc dla parowania w wyzwaniach
+        html: 'Nieprawidłowe zgłoszenia mogą być duplikatami lub nie spełniać wymagań
+          ustalonych dla tego wyzwania. Niestety, nie można ich poprawić automatycznie,
+          dlatego konieczna będzie ich ręczna edycja lub usunięcie. Więcej informacji
+          znajdziesz tutaj: %{challenge_matching_help_link}.'
+        text: 'Nieprawidłowe zgłoszenia mogą być duplikatami lub nie spełniać wymagań
+          ustalonych dla tego wyzwania. Niestety, nie można ich automatycznie poprawić,
+          dlatego konieczna będzie ich ręczna edycja lub usunięcie. Więcej informacji
+          na temat parowania w wyzwaniach znajdziesz tutaj: %{challenge_matching_help_url}.'
+      signup: 'Zgłoszenie #%{signup_id}'
+      signups_here: 'Poniżej znajdują się nieprawidłowe zgłoszenia:'
+      subject: "[%{app_name}] Nieprawidłowe zgłoszenia do [%{collection_title}]"
+    no_potential_matches_notification:
+      generation_finished:
+        html: Zakończono generowanie potencjalnych par dla %{collection_link}. Niestety,
+          nie znaleziono dopasowań.
+        text: Zakończono generowanie potencjalnych par dla "%{collection_title}" (%{collection_url}).
+          Niestety, nie znaleziono dopasowań.
+      please_try_again:
+        html: Prosimy, zaktualizuj %{match_settings_link} w Twojej wymianie prezentów
+          i spróbuj wygenerować pasujące pary ponownie.
+        match_settings: ustawienia Minimalnej Liczby Potrzebnej do Parowania
+        text: Prosimy, zaktualizuj ustawienia Minimalnej Liczby Potrzebnej do Parowania
+          (%{match_settings_url}) w Twojej wymianie prezentów i spróbuj wygenerować
+          pasujące pary ponownie.
+      subject: "[%{app_name}][%{collection_title}] Nie znaleziono potencjalnych dopasowań"
+    potential_match_generation_notification:
+      finished_generating:
+        html: Zakończyliśmy proces generowania potencjalnych przydziałów zadań dla
+          Twojej wymiany prezentów %{collection_link}.
+        text: Zakończyliśmy proces generowania potencjalnych przydziałów zadań dla
+          Twojej wymiany prezentów "%{collection_title}" (%{collection_url}).
+      matches_available:
+        html: Potencjalne przydziały oraz zestawy zadań są dostępne na jej %{matching_page_link}.
+        matching_page: stronie Matching (Przydziałów)
+        text: 'Potencjalne przydziały oraz zestawy zadań są dostępne na jej stronie
+          Matching (Przydziałów): %{matching_page_url}.'
+      subject: "[%{app_name}][%{collection_title}] Wygenerowano potencjalne przydziały
+        zadań"
+  help:
+    preferences_locale:
+      locale:
+        description: To ustawienie pozwala ci na wybór preferowanego języka wiadomości
+          email, które otrzymujesz od AO3. Szablony dla tych wiadomości są obecnie
+          aktualizowane i tłumaczone przez naszych wolontariuszy. Prace są w toku;
+          nie wszystkie wiadomości są obecnie dostępne w języku innym niż angielski.
+          Jeśli szablon dla danej wiadomości nie został jeszcze przetłumaczony na
+          twój język, zostanie ona wysłana w języku angielskim.
+        header: Ustaw preferencje lokalizacji
+      page_heading: Preferencje Lokalizacji
   kudo_mailer:
     batch_kudo_notification:
       guest:
         few: "%{count} gości"
         many: "%{count} gości"
         one: 1 gościa
-        other: "%{count} gości"
       left_kudos:
         html:
           few: Kudos dla %{commentable_link} od %{givers_list}.
           many: Kudos dla %{commentable_link} od %{givers_list}.
           one: Kudos dla %{commentable_link} od %{givers_list}.
         text:
-          few: Kudos dla %{commentable_title} (%{commentable_url}) od %{givers_list}.
-          many: Kudos dla %{commentable_title} (%{commentable_url}) od %{givers_list}.
-          one: Kudos dla %{commentable_title} (%{commentable_url}) od %{givers_list}.
+          few: Kudos dla "%{commentable_title}" (%{commentable_url}) od %{givers_list}.
+          many: Kudos dla "%{commentable_title}" (%{commentable_url}) od %{givers_list}.
+          one: Kudos dla "%{commentable_title}" (%{commentable_url}) od %{givers_list}.
       single_guest:
         giver: 1 gościa
         html: Kudos dla %{commentable_link} od %{giver}.
-        text: Kudos dla %{commentable_title} (%{commentable_url}) od 1 gościa.
+        text: Kudos dla "%{commentable_title}" (%{commentable_url}) od 1 gościa.
       subject: "[%{app_name}] Masz kudos!"
   mailer:
+    collections:
+      why_collection_email:
+        html: Otrzymujesz tę wiadomość, ponieważ Twój adres email został przypisany
+          jako adres email kolekcji %{collection_link}.
+        text: Otrzymujesz tę wiadomość, ponieważ Twój adres email został przypisany
+          jako adres email kolekcji "%{collection_title}" (%{collection_url}).
+      why_maintainer:
+        html: Otrzymujesz tę wiadomość, ponieważ jesteś właścicielką/em lub moderatorką/em
+          kolekcji %{collection_link}.
+        text: Otrzymujesz tę wiadomość, ponieważ jesteś właścicielką/em lub moderatorką/em
+          kolekcji "%{collection_title}" (%{collection_url}).
     general:
       closing:
         formal: Z wyrazami szacunku,
         informal: Pozdrawiamy,
       creation:
+        attribution:
+          anon: autorstwa Anonima
+          named:
+            html:
+              few: autorstwa %{creators}
+              many: autorstwa %{creators}
+              one: autorstwa %{creator_links}
+            text:
+              few: autorstwa %{creators}
+              many: autorstwa %{creators}
+              one: autorstwa %{creators}
         link_with_word_count: "%{creation_link} (%{word_count})"
         title_with_chapter_number: Rozdział %{position} pracy %{title}
         title_with_word_count: '"%{creation_title}" (%{word_count})'
@@ -109,119 +359,185 @@ pl:
           many: "%{count} słów"
           one: "%{count} słowo"
       footer:
-        general:
-          about:
-            html: AO3 jest prowadzonym i wspieranym przez fanów archiwum, które działa
-              dzięki %{donate_link}.
-            text: 'AO3 jest prowadzonym i wspieranym przez fanów archiwum, które działa
-              dzięki Waszym darowiznom: %{donate_url}.'
-          html:
-            donate_link_text: Waszym darowiznom
-            support_link_text: kontakt ze Wsparciem
-          unwanted_email:
-            html: Jeśli ta wiadomość została wysłana do Ciebie przez pomyłkę, prosimy
-              o %{support_link}.
-            text: Jeśli ta wiadomość została wysłana do Ciebie przez pomyłkę, prosimy
-              o kontakt ze Wsparciem poprzez %{support_url}.
+        about:
+          html: AO3 jest prowadzonym i wspieranym przez fanów archiwum, które działa
+            dzięki %{your_donations_link}.
+          text: 'AO3 jest prowadzonym i wspieranym przez fanów archiwum, które działa
+            dzięki Waszym darowiznom: %{your_donations_url}.'
+          your_donations: Waszym darowiznom
         sent_at: Wysłano w %{sent_at}.
+        why_policy_abuse:
+          contact_policy_abuse: kontakt z Zasadami i Nadużyciami
+          html: Jeśli nie rozumiesz, dlaczego otrzymałaś/eś tę wiadomość, prosimy
+            o %{contact_policy_abuse_link}.
+          text: 'Jeśli nie rozumiesz, dlaczego otrzymałaś/eś tę wiadomość, prosimy
+            o skontaktowanie się z Zasadami i Nadużyciami: %{contact_policy_abuse_url}.'
+        why_support:
+          contact_support: kontakt ze Wsparciem
+          html: Jeśli nie rozumiesz, dlaczego otrzymałaś/eś tę wiadomość, prosimy
+            o %{contact_support_link}.
+          text: 'Jeśli nie rozumiesz, dlaczego otrzymałaś/eś tę wiadomość, prosimy
+            o skontaktowanie się ze Wsparciem: %{contact_support_url}.'
       greeting:
-        formal_html: Szanowna/y %{name},
+        formal:
+          addressed_html: Szanowna/y %{name},
+          unaddressed: Cześć,
         informal:
           addressed_html: Cześć, %{name}!
-          unaddressed: Cześć!
-        introductory: Pozdrowienia z Archive of Our Own – AO3 (Naszego Własnego Archiwum)!
+        introductory: Pozdrowienia od AO3!
       metadata_label_indicator: ":"
       signature:
-        abuse_team: Zespół Zasad i Nadużyć AO3
         app_short_name: AO3
-        open_doors: Zespół Open Doors (Drzwi Otwartych)
-        parent_org: Organization for Transformative Works – OTW (Organizacja na rzecz
-          Twórczości Przeobrażonej)
-        support: Zespół Wsparcia AO3
-  users:
-    mailer:
-      reset_password_instructions:
-        expiration: Jeżeli w ciągu tygodnia nie wykorzystasz tego linku do zresetowania
-          hasła, straci on swoją ważność i konieczne będzie wygenerowanie nowego.
-        intro: 'Ktoś zażądał zmiany hasła do Twojego konta. Możesz ustawić nowe zabezpieczenie
-          dla swojego konta, przechodząc w poniższe łącze i wprowadzając nowe hasło:'
-        link_title: Zmień moje hasło.
-        subject: "[%{app_name}] Zmień swoje hasło"
-        unrequested: Jeśli nie prosiłaś/eś o zmianę hasła, możesz zignorować tę wiadomość,
-          a Twoje dotychczasowe hasło nadal będzie funkcjonować.
+        open_doors: Zespół Drzwi Otwartych
+        parent_org: OTW (Organizacja na rzecz Twórczości Przeobrażonej)
+  preferences:
+    index:
+      locale_help_title: Pomoc z preferencjami lokalizacji
+  roles:
+    anonymous_creator: Anonimowy Twórca
+    commenter_name:
+      html: "%{name} %{role_with_parens}"
+      text: "%{name} %{role_with_parens}"
+    guest_with_parens: "(Gość)"
+    official_with_parens: "(Oficjalne Konto)"
+    registered_with_parens: "(Zarejestrowany Użytkownik)"
   user_mailer:
     admin_deleted_work_notification:
-      bye: Dołączamy kopię Twojej pracy, abyś mogła/mógł się do niej odnieść.
-      contact_abuse: skontaktuj się z naszą Komisją ds. Zasad i Nadużyć
+      check_email:
+        html: Jeśli nie wiesz czemu Twoja praca została usunięta i nie otrzymałaś/eś
+          oddzielnego maila wyjaśniającego, sprawdź swoją skrzynkę mailową (w tym
+          folder spam) lub bezpośrednio %{contact_abuse_link}.
+        text: 'Jeśli nie wiesz czemu Twoja praca została usunięta i nie otrzymałaś/eś
+          oddzielnego maila wyjaśniającego, sprawdź swoją skrzynkę mailową (w tym
+          folder spam) lub bezpośrednio skontaktuj się z Komisją ds. Zasad i Nadużyć:
+          %{contact_abuse_url}.'
+      contact_abuse: skontaktuj się z Komisją ds. Zasad i Nadużyć
+      content_policy: Polityki Treści
       deleted:
-        html: Twoja praca %{title} została usunięta z Archiwum przez administratora
-          strony.
-        text: Twoja praca "%{title}" została usunięta z Archiwum przez administratora
-          strony.
-      html:
-        tos_violation: Jeśli podejrzewasz, że Twoja twórczość mogła złamać Regulamin
-          Serwisu AO3, prosimy, %{contact_abuse_link}.
-      import_project:
-        html: Jeśli Twoja praca była częścią projektu importu zarządzanego przez naszą
-          grupę Open Doors (Drzwi Otwartych), prosimy o %{opendoors_link} w razie
-          dalszych pytań.
-        text: Jeśli Twoja praca była częścią projektu importu zarządzanego przez naszą
-          grupę Drzwi Otwartych, prosimy o skontaktowanie się z Drzwiami Otwartymi
-          (%{opendoors_link}) w razie dalszych pytań.
-      opendoors: skontaktowanie się z Drzwiami Otwartymi
+        html: Twoja praca %{title} została usunięta przez administratora %{app_name}.
+          Jej kopia została dołączona jako załącznik do tego maila.
+        text: Twoja praca "%{title}" została usunięta przez administratora %{app_name}.
+          Jej kopia została dołączona jako załącznik do tego maila.
+      may_not_repost: nie możesz jej na nowo opublikować bez podjęcia działań mających
+        na celu naprawienie naruszenia.
       subject: "[%{app_name}] Twoja praca została usunięta przez administratora"
-      text:
-        tos_violation: Jeśli podejrzewasz, że Twoja twórczość mogła złamać Regulamin
-          Serwisu AO3, prosimy, skontaktuj się z naszą Komisją ds. Zasad i Nadużyć
-          (%{contact_abuse_url}).
+      tos: Regulaminu Serwisu %{app_name}
+      tos_faq: FAQ Regulaminu Serwisu
+      tos_violation:
+        html: Jeśli Twoja praca została usunięta z powodu naruszenia %{tos_link} (w
+          tym %{content_policy_link}), %{may_not_repost_bold}. Więcej informacji znajdziesz
+          na stronie %{tos_faq_link}.
+        text: 'Jeśli Twoja praca została usunięta z powodu naruszenia Regulaminu Serwisu
+          %{app_name} (%{tos_url}), w tym Polityki Treści (%{content_policy_url}),
+          nie możesz jej na nowo opublikować bez podjęcia działań mających na celu
+          naprawienie naruszenia. Więcej informacji znajdziesz na stronie FAQ Regulaminu
+          Serwisu: %{tos_faq_url}.'
     admin_hidden_work_notification:
-      access: Gdy twoja praca jest ukryta, nadal masz do niej dostęp poprzez link
-        podany wyżej, ale nie jest ona wymieniona na liście Twoich prac, ani nie jest
-        dostępna dla innych użytkowników AO3.
-      check_email: Prosimy, sprawdź swojego maila, w tym folder spam, gdyż zespół
-        Zasad i Nadużyć mógł już się z Tobą skontaktować, aby wyjaśnić, dlaczego Twoja
-        praca została ukryta.
-      contact_abuse: kontakt z Zasadami i Nadużyciami
-      html:
-        help: Jeśli nie masz pewności, dlaczego Twoja praca została ukryta i nie dotarła
-          do Ciebie dalsza korespondencja w tej sprawie, prosimy o bezpośredni %{contact_abuse_link}.
-        hidden: Twoja praca %{title} została ukryta przez zespół Zasad i Nadużyć i
-          nie jest już publicznie dostępna.
-        tos_violation: Jeśli Twoja praca została ukryta z powodu naruszenia %{tos_link}
-          AO3, musisz podjąć kroki, aby skorygować naruszenie. Nieskorygowana niezgodność
-          z Regulaminem Serwisu może doprowadzić do usunięcia Twojej pracy z AO3.
-      subject: "[%{app_name}] Twoja praca została ukryta przez zespół Zasad i Nadużyć."
-      text:
-        help: 'Jeśli nie masz pewności, dlaczego Twoja praca została ukryta i nie
-          dotarła do Ciebie dalsza korespondencja w tej sprawie, prosimy o bezpośredni
-          kontakt z Zasadami i Nadużyciami: %{contact_abuse_url}.'
-        hidden: Twoja praca "%{title}" (%{work_url}) została ukryta przez zespół Zasad
-          i Nadużyć i nie jest już publicznie dostępna.
-        tos_violation: Jeśli Twoja praca została ukryta z powodu naruszenia Regulaminu
-          Serwisu AO3 (%{tos_url}), musisz podjąć kroki, aby skorygować naruszenie.
-          Nieskorygowana niezgodność z Regulaminem Serwisu może doprowadzić do usunięcia
-          Twojej pracy z AO3.
-      tos: Regulaminu Serwisu
+      access:
+        few: Podczas gdy Twoje prace pozostają ukryte, wciąż możesz uzyskać do nich
+          dostęp, korzystając z załączonych powyżej linków; nie będą one jednak dostępne
+          dla innych użytkowników ani wymienione na stronie Twoich prac.
+        many: Podczas gdy Twoje prace pozostają ukryte, wciąż możesz uzyskać do nich
+          dostęp, korzystając z załączonych powyżej linków; nie będą one jednak dostępne
+          dla innych użytkowników ani wymienione na stronie Twoich prac.
+        one: Podczas gdy Twoja praca pozostaje ukryta, wciąż możesz uzyskać do niej
+          dostęp, korzystając z załączonego powyżej linku; nie będzie ona jednak dostępna
+          dla innych użytkowników ani wymieniona na stronie Twoich prac.
+      check_email:
+        few: Prosimy, sprawdź swoją skrzynkę e-mail wraz z folderem spam, jako że
+          komisja Zasad i Nadużyć mogła się już z Tobą skontaktować w celu wyjaśnienia,
+          dlaczego prace zostały ukryte.
+        many: Prosimy, sprawdź swoją skrzynkę e-mail wraz z folderem spam, jako że
+          komisja Zasad i Nadużyć mogła się już z Tobą skontaktować w celu wyjaśnienia,
+          dlaczego prace zostały ukryte.
+        one: Prosimy, sprawdź swoją skrzynkę e-mail wraz z folderem spam, jako że
+          komisja Zasad i Nadużyć mogła się już z Tobą skontaktować w celu wyjaśnienia,
+          dlaczego praca została ukryta.
+      contact_abuse: kontakt z komisją Zasad i Nadużyć
+      content_policy: Polityka Treści
+      help:
+        html:
+          few: Jeśli nie wiesz, dlaczego Twoje prace zostały ukryte i nie otrzymałaś/eś
+            osobnego maila z wyjaśnieniami, prosimy o bezpośredni %{contact_abuse_link}.
+          many: Jeśli nie wiesz, dlaczego Twoje prace zostały ukryte i nie otrzymałaś/eś
+            osobnego maila z wyjaśnieniami, prosimy o bezpośredni %{contact_abuse_link}.
+          one: Jeśli nie wiesz, dlaczego Twoja praca została ukryta i nie otrzymałaś/eś
+            osobnego maila z wyjaśnieniami, prosimy o bezpośredni %{contact_abuse_link}.
+        text:
+          few: Jeśli nie wiesz, dlaczego Twoje prace zostały ukryte i nie otrzymałaś/eś
+            osobnego maila z wyjaśnieniami, prosimy o bezpośredni kontakt z komisją
+            Zasad i Nadużyć %{contact_abuse_url}.
+          many: Jeśli nie wiesz, dlaczego Twoje prace zostały ukryte i nie otrzymałaś/eś
+            osobnego maila z wyjaśnieniami, prosimy o bezpośredni kontakt z komisją
+            Zasad i Nadużyć %{contact_abuse_url}.
+          one: Jeśli nie wiesz, dlaczego Twoja praca została ukryta i nie otrzymałaś/eś
+            osobnego maila z wyjaśnieniami, prosimy o bezpośredni kontakt z komisją
+            Zasad i Nadużyć %{contact_abuse_url}.
+      hidden_multiple:
+        few: "%{count} z Twoich prac zostały ukryte przez komisję Zasad i Nadużyć:"
+        many: "%{count} z Twoich prac zostało ukrytych przez komisję Zasad i Nadużyć:"
+        one: "%{count} z Twoich prac została ukryta przez komisję Zasad i Nadużyć:"
+      hidden_one:
+        html: Twoja praca %{title} została ukryta przez komisję Zasad i Nadużyć.
+        text: Twoja praca "%{title}" (%{work_url}) została ukryta przez komisję Zasad
+          i Nadużyć
+      subject:
+        few: "[%{app_name}] Twoje prace zostały ukryte przez komisję Zasad i Nadużyć"
+        many: "[%{app_name}] Twoje prace zostały ukryte przez komisję Zasad i Nadużyć"
+        one: "[%{app_name}] Twoja praca została ukryta przez komisję Zasad i Nadużyć"
+      tos: Regulamin Serwisu AO3
+      tos_faq: FAQ Regulaminu Serwisu
+      tos_violation:
+        html:
+          few: Jeśli Twoje prace zostały ukryte w związku z naruszeniem %{tos_link}
+            (w tym %{content_policy_link}), musisz podjąć kroki, aby skorygować naruszenia.
+            Niedostosowanie prac do zasad Regulaminu Serwisu może skutkować ich usunięciem
+            z AO3. Po więcej informacji prosimy odnieś się do %{tos_faq_link}.
+          many: Jeśli Twoje prace zostały ukryte w związku z naruszeniem %{tos_link}
+            (w tym %{content_policy_link}), musisz podjąć kroki, aby skorygować naruszenia.
+            Niedostosowanie prac do zasad Regulaminu Serwisu może skutkować ich usunięciem
+            z AO3. Po więcej informacji prosimy odnieś się do %{tos_faq_link}.
+          one: Jeśli Twoja praca została ukryta w związku z naruszeniem %{tos_link}
+            (w tym %{content_policy_link}), musisz podjąć kroki, aby skorygować naruszenie.
+            Niedostosowanie pracy do zasad Regulaminu Serwisu może skutkować usunięciem
+            pracy z AO3. Po więcej informacji prosimy odnieś się do %{tos_faq_link}.
+        text:
+          few: 'Jeśli Twoje prace zostały ukryte w związku z naruszeniem Regulaminu
+            Serwisu AO3 (%{tos_url}), w tym Polityki Treści (%{content_policy_url}),
+            musisz podjąć kroki, aby skorygować naruszenia. Niedostosowanie prac do
+            zasad Regulaminu Serwisu może skutkować ich usunięciem z AO3. Po więcej
+            informacji prosimy odnieś się do FAQ Regulaminu Serwisu: %{tos_faq_url}.'
+          many: 'Jeśli Twoje prace zostały ukryte w związku z naruszeniem Regulaminu
+            Serwisu AO3 (%{tos_url}), w tym Polityki Treści (%{content_policy_url}),
+            musisz podjąć kroki, aby skorygować naruszenia. Niedostosowanie prac do
+            zasad Regulaminu Serwisu może skutkować ich usunięciem z AO3. Po więcej
+            informacji prosimy odnieś się do FAQ Regulaminu Serwisu: %{tos_faq_url}.'
+          one: 'Jeśli Twoja praca została ukryta w związku z naruszeniem Regulaminu
+            Serwisu AO3 (%{tos_url}), w tym Polityki Treści (%{content_policy_url}),
+            musisz podjąć kroki, aby skorygować naruszenie. Niedostosowanie pracy
+            do zasad Regulaminu Serwisu może skutkować usunięciem pracy z AO3. Po
+            więcej informacji prosimy odnieś się do FAQ Regulaminu Serwisu: %{tos_faq_url}.'
+      work_info: '- "%{title}" (%{work_url})'
     anonymous_or_unrevealed_notification:
       anonymous_info: Prace anonimowe pojawiają się w wynikach wyszukiwania tagów,
         ale nie na stronie z Twoimi pracami. Twoja nazwa użytkownika przy pracy zostanie
         zastąpiona przez "Anonymous" (Anonimowe).
       anonymous_unrevealed_info: Opiekunowie kolekcji mogą później ujawnić Twoją pracę,
         nadal pozostawiając ją anonimową. Twoi subskrybenci nie zostaną powiadomieni
-        o tej zmianie. Po ujawnieniu, Twoja praca pojawi się w wynikach wyszukiwania
-        tagów, ale nie na stronie Twoich prac. Na pracy, Twoja nazwa użytkownika zostanie
-        zamieniona na "Anonymous" (Anonimowe).
+        o tej zmianie. Twoja praca pojawi się w wynikach wyszukiwania tagów, ale nie
+        na stronie Twoich prac. Na pracy, Twoja nazwa użytkownika zostanie zamieniona
+        na "Anonymous" (Anonimowe).
       changed_status:
-        anonymous:
-          html: Opiekunowie kolekcji %{collection_link} zmienili status Twojej pracy
-            %{work_link} na pracę anonimową.
-          text: Opiekunowie kolekcji "%{collection_title}" (%{collection_url}) zmienili
-            status Twojej pracy "%{work_title}" (%{work_url}) na anonimową.
         anonymous_unrevealed:
           html: Opiekunowie kolekcji %{collection_link} zmienili status Twojej pracy
             %{work_link} na anonimową i nieujawnioną.
           text: Opiekunowie kolekcji "%{collection_title}" (%{collection_url}) zmienili
             status Twojej pracy "%{work_title}" (%{work_url}) na anonimową i nieujawnioną.
+        anonymous:
+          html: Opiekunowie kolekcji %{collection_link} zmienili status Twojej pracy
+            %{work_link} na pracę anonimową.
+          text: Opiekunowie kolekcji "%{collection_title}" (%{collection_url}) zmienili
+            status Twojej pracy "%{work_title}" (%{work_url}) na anonimową.
         unrevealed:
           html: Opiekunowie kolekcji %{collection_link} zmienili status Twojej pracy
             %{work_link} na pracę nieujawnioną.
@@ -230,12 +546,6 @@ pl:
       collection_items_link_text: strony Approved Collection Items (Zatwierdzonych
         Elementów Kolekcji)
       do_not_want:
-        anonymous:
-          html: Jeżeli nie chcesz, aby Twoja praca była anonimowa, prosimy o odwiedzenie
-            Twojej %{collection_items_link} w celu usunięcia pracy z kolekcji.
-          text: 'Jeżeli nie chcesz, żeby Twoja praca była anonimowa, prosimy przejdź
-            do Twojej strony Approved Collection Items (Zatwierdzonych Elementów Kolekcji),
-            by usunąć ją z tej kolekcji: %{collection_items_url}'
         anonymous_unrevealed:
           html: Jeżeli nie chcesz, żeby Twoja praca była anonimowa i nieujawniona,
             prosimy przejdź do Twojej %{collection_items_link}, by usunąć ją z tej
@@ -243,6 +553,12 @@ pl:
           text: 'Jeżeli nie chcesz, żeby Twoja praca była anonimowa i nieujawniona,
             prosimy przejdź do Twojej strony Approved Collection Items Zatwierdzonych
             Elementów Kolekcji), by usunąć ją z tej kolekcji: %{collection_items_url}'
+        anonymous:
+          html: Jeżeli nie chcesz, aby Twoja praca była anonimowa, prosimy o odwiedzenie
+            Twojej %{collection_items_link} w celu usunięcia pracy z kolekcji.
+          text: 'Jeżeli nie chcesz, żeby Twoja praca była anonimowa, prosimy przejdź
+            do Twojej strony Approved Collection Items (Zatwierdzonych Elementów Kolekcji),
+            by usunąć ją z tej kolekcji: %{collection_items_url}'
         unrevealed:
           html: Jeżeli nie chcesz, aby Twoja praca była nieujawniona, prosimy o odwiedzenie
             Twojej %{collection_items_link} w celu usunięcia pracy z kolekcji.
@@ -274,80 +590,336 @@ pl:
           %{approved_items_link}.
         text: 'Jeśli chcesz usunąć swoją pracę z tej kolekcji, prosimy odwiedź swoją
           stronę Approved Collection Items (Zaakceptowanych Elementów Kolekcji): %{approved_items_url}.'
-      subject: "[%{app_name}][%{collection_title}] Archiwista Open Doors (Drzwi Otwartych)
-        dołączył Twoją pracę do kolekcji"
+      subject: "[%{app_name}][%{collection_title}] Archiwista Drzwi Otwartych dołączył
+        Twoją pracę do kolekcji"
       work_added:
         html: Osoby zarządzające kolekcją %{collection_link} dołączyły Twoją pracę
           %{work_link} do swojej kolekcji!
         text: Osoby zarządzające kolekcją "%{collection_title}" (%{collection_url})
           dołączyły Twoją pracę "%{work_title}" (%{work_url}) do swojej kolekcji!
+    batch_subscription_notification:
+      chapter_summary: Opis Rozdziału
+      footer_note:
+        html: Otrzymujesz tę wiadomość, ponieważ subskrybujesz %{subscription_link}.
+          Wejdź w link w celu anulowania subskrypcji, jeśli nie chcesz już dłużej
+          otrzymywać powiadomień.
+        text: 'Otrzymujesz tę wiadomość, ponieważ subskrybujesz %{subscription_name}.
+          Wejdź w link w celu anulowania subskrypcji, jeśli nie chcesz już dłużej
+          otrzymywać powiadomień: %{unsubscribe_url}'
+      preface:
+        anon:
+          chapter:
+            html: 'Na koncie Anonim opublikowano nowy rozdział pracy %{work_link_with_word_count}:'
+            text: 'Na koncie Anonim opublikowano nowy rozdział pracy %{work_title_with_word_count}:'
+          work:
+            backdated: 'Na koncie Anonim opublikowano pracę ze wsteczną datą publikacji:'
+            new: 'Na koncie Anonim opublikowano nową pracę:'
+        named:
+          chapter:
+            html:
+              few: 'Na kontach %{creator_links} opublikowano nowy rozdział pracy %{work_link_with_word_count}:'
+              many: 'Na kontach %{creator_links} opublikowano nowy rozdział pracy
+                %{work_link_with_word_count}:'
+              one: 'Na koncie %{creator_links} opublikowano nowy rozdział pracy %{work_link_with_word_count}:'
+            text:
+              few: 'Na kontach %{creator} opublikowano nowy rozdział pracy %{work_title_with_word_count}:'
+              many: 'Na kontach %{creator} opublikowano nowy rozdział pracy %{work_title_with_word_count}:'
+              one: 'Na koncie %{creator} opublikowano nowy rozdział pracy %{work_title_with_word_count}:'
+          work:
+            backdated:
+              html:
+                few: 'Na kontach %{creator_links} opublikowano pracę ze wsteczną datą
+                  publikacji:'
+                many: 'Na kontach %{creator_links} opublikowano pracę ze wsteczną
+                  datą publikacji:'
+                one: 'Na koncie %{creator_links} opublikowano pracę ze wsteczną datą
+                  publikacji:'
+              text:
+                few: 'Na kontach %{creators} opublikowano pracę ze wsteczną datą publikacji:'
+                many: 'Na kontach %{creators} opublikowano pracę ze wsteczną datą
+                  publikacji:'
+                one: 'Na koncie %{creators} opublikowano pracę ze wsteczną datą publikacji:'
+            new:
+              html:
+                few: 'Na kontach %{creator_links} opublikowano nową pracę:'
+                many: 'Na kontach %{creator_links} opublikowano nową pracę:'
+                one: 'Na koncie %{creator_links} opublikowano nową pracę:'
+              text:
+                few: 'Na kontach %{creators} opublikowano nową pracę:'
+                many: 'Na kontach %{creators} opublikowano nową pracę:'
+                one: 'Na koncie %{creators} opublikowano nową pracę:'
+      subject:
+        anon:
+          chapter:
+            multiple_entries: "[%{app_name}] W pracy %{work_title} autorstwa Anonim
+              opublikowano Rozdział %{chapter_position} %{more}"
+            one_entry: "[%{app_name}] W pracy %{work_title} autorstwa Anonim opublikowano
+              Rozdział %{chapter_position}"
+          series:
+            chapter:
+              multiple_entries: "[%{app_name}] W pracy %{work_title} autorstwa Anonim,
+                należącej do serii %{series_title}, opublikowano Rozdział %{chapter_position}
+                %{more}"
+              one_entry: "[%{app_name}] W pracy %{work_title} autorstwa Anonim, należącej
+                do serii %{series_title}, opublikowano Rozdział %{chapter_position}"
+            work:
+              multiple_entries: "[%{app_name}] W serii {series_title} opublikowano
+                pracę %{work_title} autorstwa Anonim %{more}"
+              one_entry: "[%{app_name}] W serii {series_title} opublikowano pracę
+                %{work_title} autorstwa Anonim"
+        more:
+          one: 'few (2-4 ; 22-24 ...): i %{count} inne'
+        named:
+          chapter:
+            multiple_entries:
+              few: "[%{app_name}] W pracy %{work_title} autorstwa %{creators} opublikowano
+                Rozdział %{chapter_position} %{more}"
+              many: "[%{app_name}] W pracy %{work_title} autorstwa %{creators} opublikowano
+                Rozdział %{chapter_position} %{more}"
+              one: "[%{app_name}] W pracy %{work_title} autorstwa %{creators} opublikowano
+                Rozdział %{chapter_position} %{more}"
+            one_entry:
+              few: "[%{app_name}] W pracy %{work_title} autorstwa %{creators} opublikowano
+                Rozdział %{chapter_position}"
+              many: "[%{app_name}] W pracy %{work_title} autorstwa %{creators} opublikowano
+                Rozdział %{chapter_position}"
+              one: "[%{app_name}] W pracy %{work_title} autorstwa %{creators} opublikowano
+                Rozdział %{chapter_position}"
+          series:
+            chapter:
+              multiple_entries:
+                few: "[%{app_name}] W pracy %{work_title} autorstwa %{creators}, należącej
+                  do serii %{series_title}, opublikowano Rozdział %{chapter_position}
+                  %{more}"
+                many: "[%{app_name}] W pracy %{work_title} autorstwa %{creators},
+                  należącej do serii %{series_title}, opublikowano Rozdział %{chapter_position}
+                  %{more}"
+                one: "[%{app_name}] W pracy %{work_title} autorstwa %{creators}, należącej
+                  do serii %{series_title}, opublikowano Rozdział %{chapter_position}
+                  %{more}"
+              one_entry:
+                few: "[%{app_name}] W pracy %{work_title} autorstwa %{creators}, należącej
+                  do serii %{series_title}, opublikowano Rozdział %{chapter_position}"
+                many: "[%{app_name}] W pracy %{work_title} autorstwa %{creators},
+                  należącej do serii %{series_title}, opublikowano Rozdział %{chapter_position}"
+                one: "[%{app_name}] W pracy %{work_title} autorstwa %{creators}, należącej
+                  do serii %{series_title}, opublikowano Rozdział %{chapter_position}"
+            work:
+              multiple_entries:
+                few: "[%{app_name}] W serii {series_title} opublikowano pracę %{work_title}
+                  autorstwa %{creators} %{more}"
+                many: "[%{app_name}] W serii {series_title} opublikowano pracę %{work_title}
+                  autorstwa %{creators} %{more}"
+                one: "[%{app_name}] W serii {series_title} opublikowano pracę %{work_title}
+                  autorstwa %{creators} %{more}"
+              one_entry:
+                few: "[%{app_name}] W serii {series_title} opublikowano pracę %{work_title}
+                  autorstwa %{creators}"
+                many: "[%{app_name}] W serii {series_title} opublikowano pracę %{work_title}
+                  autorstwa %{creators}"
+                one: "[%{app_name}] W serii {series_title} opublikowano pracę %{work_title}
+                  autorstwa %{creators}"
+          work:
+            multiple_entries:
+              few: Na kontach %{creators} opublikowano pracę %{work_title} %{more}
+              many: Na kontach %{creators} opublikowano pracę %{work_title} %{more}
+              one: Na koncie %{creators} opublikowano pracę %{work_title} %{more}
+            one_entry:
+              few: Na kontach %{creators} opublikowano pracę %{work_title}
+              many: "[%{app_name}] Na kontach %{creators} opublikowano pracę %{work_title}"
+              one: "[%{app_name}] Na koncie %{creators} opublikowano pracę %{work_title}"
     challenge_assignment_notification:
       any: Pełna dowolność
       assignment:
         html: Przypisane zostało Ci następujące zadanie w wyzwaniu %{link} na Naszym
           Własnym Archiwum!
-      description: 'Opis:'
-      due: 'To zadanie należy wykonać do:'
-      html:
-        footer: Otrzymałaś/eś ten e-mail ponieważ zapisałaś/eś się do wyzwania %{title}.
+        text: Przypisane zostało Ci następujące zadanie w "%{collection_title}" wyzwaniu
+          (%{collection_url}) na Naszym Własnym Archiwum!
+      description: Opis
+      due: To zadanie należy wykonać do
+      footer:
+        challenge_profile: strony profilowej wyzwania
+        html: Otrzymałaś/eś ten e-mail ponieważ zapisałaś/eś się do wyzwania %{title}.
           Aby dowiedzieć się więcej na temat tego wyzwania i by móc skontaktować się
-          z moderatorami, proszę przejdź do %{footer_link}.
-        footer_link: strony profilowej wyzwania
-        look_up: Możesz sprawdzić swoje zadanie na %{link}.
-        look_up_link: Twojej stronie Assignments (Zadań)
-      optional_tags: 'Opcjonalne Tagi:'
-      prompts: 'Prompty:'
-      prompt_url: 'URL promptu:'
-      recipient: 'Odbiorca:'
+          z moderatorami, proszę przejdź do %{challenge_profile_link}.
+        text: Otrzymałaś/eś ten e-mail ponieważ zapisałaś/eś się do wyzwania %{title}
+          (%{url}). Aby dowiedzieć się więcej na temat tego wyzwania i by móc skontaktować
+          się z moderatorami, proszę przejdź do %{challenge_profile_url}.
+      look_up:
+        html: Możesz sprawdzić swoje zadanie na %{your_assignments_link}.
+        text: Możesz sprawdzić to zadanie na Twojej stronie Assignments (Zadań) na
+          %{your_assignments_url}.
+        your_assignments: Twojej stronie Assignments (Zadań)
+      optional_tags: Opcjonalne Tagi
+      prompt_url: URL promptu
+      prompts: Prompty
+      recipient: Odbiorca
       recipient_missing: 'Brak: skontaktuj się z moderatorem aby uzyskać pomoc!'
       subject: "[%{app_name}][%{collection_title}] Twoje Zadanie!"
-      text:
-        assignment: Przypisane zostało Ci następujące zadanie w "%{collection_title}"
-          wyzwaniu (%{collection_url}) na Naszym Własnym Archiwum!
-        footer: Otrzymałaś/eś ten e-mail ponieważ zapisałaś/eś się do wyzwania %{title}
-          (%{url}). Aby dowiedzieć się więcej na temat tego wyzwania i by móc skontaktować
-          się z moderatorami, proszę przejdź do %{profile_url}.
-        look_up: Możesz sprawdzić to zadanie na Twojej stronie Assignments (Zadań)
-          na %{link}.
     change_email:
-      changed:
-        html: "%{login}, adres email powiązany z Twoim kontem został zmieniony na
-          %{email}"
-        text: "%{login}, adres email powiązany z Twoim kontem został zmieniony na
-          %{email}"
-      subject: "[%{app_name}] Email został zmieniony"
-    collection_notification:
-      assignments_sent:
-        complete: Wszystkie zadania zostały wysłane.
-        subject: Wysłane zadania
-      html:
-        received_message: 'Masz nową wiadomość dotyczącą Twojej kolekcji %{collection_link}:'
-      text:
-        received_message: 'Masz nową wiadomość dotyczącą Twojej kolekcji "%{collection_title}"
-          (%{collection_url}):'
-    creatorship_notification:
-      explanation: Gdy jesteś współtwórcą pracy, możesz zostać dodana/y do nowych
-        rozdziałów bez względu na Twoje ustawienia współtworzenia. Będziesz również
-        dodana/y do wszelkich serii, do których należy praca.
-      html:
-        creation: "%{creation_link} autorstwa %{pseud_links}"
-        edit_chapter: edytować rozdział
-        edit_series: edytować serię
-        remove_chapter: Jeśli dodano cię przez pomyłkę lub nie chcesz widnieć jako
-          współtwórca, możesz %{edit_chapter_link}, by usunąć siebie jako twórcę.
-        remove_series: Jeśli dodano cię przez pomyłkę lub nie chcesz widnieć jako
-          współtwórca, możesz %{edit_series_link}, by usunąć siebie jako twórcę.
-      intro_chapter: 'Użytkownik %{adding_user} dodał Twój pseudonim %{pseud} jako
-        współtwórcę następującego rozdziału:'
-      intro_series: 'Użytkownik %{adding_user} dodał Twój pseudonim %{pseud} jako
-        współtwórcę następującej serii:'
-      subject: "[%{app_name}] Powiadomienie o Współautorstwie"
-      text:
-        creation: "%{title} (%{url}) autorstwa %{pseuds}"
-        remove_chapter: 'Jeśli dodano Cię przez pomyłkę lub nie chcesz widnieć jako
-          współtwórca, możesz edytować rozdział, by usunąć siebie jako twórcę: %{url}'
-        remove_series: 'Jeśli dodano Cię przez pomyłkę lub nie chcesz widnieć jako
-          współtwórca, możesz edytować serię, by usunąć siebie jako twórcę: %{url}'
+      confirm_change:
+        html:
+          few: Jeśli to Ty zainicjowałaś/eś tę zmianę, sprawdź swoją skrzynkę %{unconfirmed_email}
+            w ciągu %{count} dni aby potwierdzić zmianę adresu email. Jeśli nie otrzymałaś/eś
+            emaila potwierdzającego zmianę, albo masz inne pytania, prosimy %{contact_support_link}.
+          many: Jeśli to Ty zainicjowałaś/eś tę zmianę, sprawdź swoją skrzynkę %{unconfirmed_email}
+            w ciągu %{count} dni aby potwierdzić zmianę adresu email. Jeśli nie otrzymałaś/eś
+            emaila potwierdzającego zmianę, albo masz inne pytania, prosimy %{contact_support_link}.
+          one: Jeśli to Ty zainicjowałaś/eś tę zmianę, sprawdź swoją skrzynkę %{unconfirmed_email}
+            w ciągu %{count} dnia aby potwierdzić zmianę adresu email. Jeśli nie otrzymałaś/eś
+            emaila potwierdzającego zmianę, albo masz inne pytania, prosimy %{contact_support_link}.
+        text:
+          few: 'Jeśli zainicjowałaś/eś tę zmianę, sprawdź swoją skrzynkę %{unconfirmed_email}
+            w ciągu %{count} dni aby potwierdzić zmianę adresu email. Jeśli nie otrzymałaś/eś
+            emaila potwierdzającego zmianę, albo masz inne pytania, prosimy o skontaktowanie
+            się ze Wsparciem: %{contact_support_url}.'
+          many: 'Jeśli zainicjowałaś/eś tę zmianę, sprawdź swoją skrzynkę %{unconfirmed_email}
+            w ciągu %{count} dni aby potwierdzić zmianę adresu email. Jeśli nie otrzymałaś/eś
+            emaila potwierdzającego zmianę, albo masz inne pytania, prosimy o skontaktowanie
+            się ze Wsparciem: %{contact_support_url}.'
+          one: 'Jeśli zainicjowałaś/eś tę zmianę, sprawdź swoją skrzynkę %{unconfirmed_email}
+            w ciągu %{count} dnia aby potwierdzić zmianę adresu email. Jeśli nie otrzymałaś/eś
+            emaila potwierdzającego zmianę, albo masz inne pytania, prosimy o skontaktowanie
+            się ze Wsparciem: %{contact_support_url}.'
+      contact_policy_abuse: skontaktuj się z Zasadami i Nadużyciami
+      contact_support: skontaktuj się ze Wsparciem
+      email_change_form: prześlij formularz zmiany adresu email
+      made_request: Ktoś zlecił zmianę adresu email powiązanego z Twoim kontem %{app_name}.
+      not_made_request:
+        html: Jeśli nie zainicjowałaś/eś tej zmiany, ktoś inny może mieć dostęp do
+          Twojego konta %{app_name}. Prosimy %{reset_password_link} lub %{contact_policy_abuse_link}.
+        text: 'Jeśli nie zainicjowałaś/eś tej zmiany, ktoś inny może mieć dostęp do
+          Twojego konta %{app_name}. Prosimy, zresetuj swoje hasło teraz (%{reset_password_url})
+          lub skontaktuj się z Zasadami i Nadużyciami: %{contact_policy_abuse_link}.'
+      reset_password: zresetuj swoje hasło teraz
+      subject: "[%{app_name}] Zmiana adresu email"
+      wrong_email:
+        html: Jeśli wprowadziłaś/eś nieprawidłowy adres email, ponownie %{email_change_form_link}.
+        text: 'Jeśli wprowadziłaś/eś nieprawidłowy adres email, ponownie prześlij
+          formularz zmiany adresu email: %{email_change_form_url}.'
+    change_username:
+      change_cooldown_html:
+        few: Nazwy użytkownika na %{app_name} mogą być zmienione tylko raz na %{count}
+          dni. Możesz ponownie zmienić swoja nazwę użytkownika %{date}.
+        many: Nazwy użytkownika na %{app_name} mogą być zmienione tylko raz na %{count}
+          dni. Możesz ponownie zmienić swoja nazwę użytkownika %{date}.
+        one: Nazwy użytkownika na %{app_name} mogą być zmienione tylko raz dziennie.
+          Możesz ponownie zmienić swoja nazwę użytkownika %{date}.
+      changed_html: Nazwa użytkownika Twojego konta %{app_name} %{old_username} została
+        zmieniona na %{new_username}.
+      contact_policy_abuse: skontaktuj się z Zasadami i Nadużyciami
+      contact_support: skontaktuj się ze Wsparciem
+      did_not_make_change:
+        html: Jeśli to nie Ty dokonałaś/eś tej zmiany, ktoś inny może mieć dostęp
+          do Twojego konta na %{app_name}. Prosimy, %{reset_password_link} lub %{contact_policy_abuse_link}.
+        text: 'Jeśli nie Ty dokonałaś/eś tej zmiany, ktoś inny może mieć dostęp do
+          Twojego konta na %{app_name}. Prosimy, natychmiast zresetuj swoje hasło
+          (%{reset_password_link}) lub skontaktuj się z Zasadami i Nadużyciami: %{contact_policy_abuse_link}.'
+      effects:
+        html: Możesz %{refer_faq_link}, aby dowiedzieć się jak zmiana nazwy użytkownika
+          wpłynie na Twoje konto. Jeśli doświadczysz problemów technicznych, takich
+          jak Twoja stara nazwa użytkownika widniejąca na pracach lub zakładkach tydzień
+          po zmianie, prosimy %{contact_support_link}.
+        text: 'Możesz odwiedzić nasze FAQ, aby dowiedzieć się jak zmiana nazwy użytkownika
+          wpłynie na Twoje konto: %{refer_faq_url}. Jeśli doświadczysz problemów technicznych,
+          takich jak Twoja stara nazwa użytkownika widniejąca na pracach lub zakładkach
+          tydzień po zmianie, prosimy skontaktuj się ze Wsparciem: %{contact_support_url}.'
+      refer_faq: odwiedzić nasze FAQ
+      reset_password: natychmiast zresetuj swoje hasło
+      subject: "[%{app_name}] Twoja nazwa użytkownika została zmieniona"
+    claim_notification:
+      access:
+        contact_support: skontaktuj się ze Wsparciem AO3
+        html: W zależności od archiwum, Twoje prace mogły zostać zaimportowane jako
+          dostępne wyłącznie dla zarejestrowanych użytkowników (aby nie pojawiały
+          się w wynikach wyszukiwania Google). W takiej sytuacji, prace będą dostępne
+          tylko dla zalogowanych użytkowników, chyba że postanowisz udostępnić je
+          dla wszystkich. Aby otrzymać pomoc z odblokowaniem, osieroceniem, lub usunięciem
+          swoim prac, prosimy %{contact_support_link}.
+        text: W zależności od archiwum, Twoje prace mogły zostać zaimportowane jako
+          dostępne wyłącznie dla zarejestrowanych użytkowników (aby nie pojawiały
+          się w wynikach wyszukiwania Google'a). W takiej sytuacji, prace będą dostępne
+          tylko dla zalogowanych użytkowników, chyba że postanowisz udostępnić je
+          dla wszystkich. Aby otrzymać pomoc z odblokowaniem, osieroceniem, lub usunięciem
+          swoim prac, prosimy skontaktuj się ze Wsparciem AO3 przez %{support_url}.
+      email_tips: Jeśli kontaktujesz się z nami, prosimy dodaj adresy email z domeny
+        @transformativeworks.org do zaufanych kontaktów i sprawdzaj czy naszych odpowiedzi
+        nie ma w Twoim folderze spam.
+      introduction:
+        ao3_name: Archive of Our Own – AO3 (Naszego Własnego Archiwum)
+        html: Otrzymujesz ten email, ponieważ Twoje prace znajdowały się w archiwum
+          twórczości fanowskiej, które zostało zaimportowane przez %{open_doors_name_link}
+          do %{app_link}. Ponieważ ten adres email jest połączony z tym zarejestrowanym
+          na zaimportowanym archiwum, powiązane prace (wymienione poniżej) zostały
+          automatycznie dodane do Twojego konta AO3.
+        open_doors_name: Open Doors (Drzwi Otwarte)
+        text: 'Otrzymujesz ten email, ponieważ Twoje prace znajdowały się w archiwum
+          twórczości fanowskiej, które zostało zaimportowane przez Open Doors (Drzwi
+          Otwarte) (%{open_doors_url}) do Archive of Our Own – AO3 (Naszego Własnego
+          Archiwum): %{app_url}. Ponieważ ten adres email jest połączony z tym zarejestrowanym
+          na zaimportowanym archiwum, powiązane prace (wymienione poniżej) zostały
+          automatycznie dodane do Twojego konta AO3.'
+      mistake:
+        contact_open_doors: skontaktowanie się z Drzwiami Otwartymi
+        html: Jeśli nastąpił błąd i to nie są Twoje prace, prosimy ich nie usuwać!
+          Prosimy o %{contact_open_doors_link}, aby rozwiązać problem.
+        text: Jeśli nastąpił błąd i to nie są Twoje prace, prosimy ich nie usuwać!
+          Prosimy o skontaktowanie się z Drzwiami Otwartymi (%{open_doors_url}), aby
+          rozwiązać problem.
+      more_info:
+        ao3_news: AO3 News
+        contact_support: skontaktuj się ze Wsparciem AO3
+        faq_page: stronie FAQ
+        html: Możesz zapoznać się z ostatnimi przenosinami archiwów na %{ao3_news_link}
+          i znaleźć więcej informacji na %{faq_page_link} lub %{tutorial_page_link}
+          Drzwi Otwartych. Jeśli masz pytania, które nie zostały pokryte przez FAQ,
+          samouczki, lub ten email, prosimy %{contact_support_link}.
+        text: Możesz zapoznać się z ostatnimi przenosinami archiwów na AO3 News (%{news_url})
+          i znaleźć więcej informacji na stronie FAQ (%{open_doors_faq_url}) lub na
+          stronie z samouczkiem (%{open_doors_tutorial_url}) Drzwi Otwartych. Jeśli
+          masz pytania, które nie zostały pokryte przez FAQ, samouczki, lub ten email,
+          prosimy skontaktuj się ze Wsparciem przez %{support_url}.
+        tutorial_page: na stronie z samouczkiem
+      other_works:
+        contact_open_doors: skontaktuj się z Drzwiami Otwartymi
+        html: Jeśli Twoje prace znajdowały się na importowanym archiwum pod adresem
+          email, do którego nie masz już dostępu, prosimy %{contact_open_doors_link},
+          podając wszelkie informacje, które pomogą potwierdzić Twoją tożsamość.
+        text: Jeśli Twoje prace znajdowały się na importowanym archiwum pod adresem
+          email, do którego nie masz już dostępu, prosimy skontaktuj się z Drzwiami
+          Otwartymi, podając wszelkie informacje, które pomogą potwierdzić Twoją tożsamość.
+      questions:
+        contact_support: skontaktuj się ze Wsparciem AO3
+        html: W razie jakichkolwiek pytań, prosimy %{contact_support_link}.
+        text: W razie jakichkolwiek pytań, prosimy skontaktuj się ze Wsparciem AO3
+          przez %{support_url}.
+      redirects:
+        faq: FAQ
+        html: Jeśli kopie tych prac zostały już przez Ciebie opublikowane %{negation}
+          skorzystania z funkcji importowania przez URL, na AO3 pojawią się dwie kopie
+          tej samej pracy. Duplikaty prac nie są dozwolone na AO3, prosimy więc o
+          usunięcie jednej z kopii. Decyzja, którą kopię pozostawić, należy do Ciebie,
+          ale jeśli zdecydujesz się na usunięcie wersji zaimportowanej przez Drzwi
+          Otwarte, rozważ dodanie pozostałej kopii do kolekcji zaimportowanego archiwum.
+          Sprawdź %{faq_link} AO3, aby dowiedzieć się jak usuwać prace lub dodawać
+          je do kolekcji.
+        negation: BEZ
+        text: 'Jeśli kopie tych prac zostały już przez Ciebie opublikowane BEZ skorzystania
+          z funkcji importowania przez URL, na AO3 pojawią się dwie kopie tej samej
+          pracy. Duplikaty prac nie są dozwolone na AO3, prosimy więc o usunięcie
+          jednej z kopii. Decyzja, którą kopię pozostawić, należy do Ciebie, ale jeśli
+          zdecydujesz się na usunięcie wersji zaimportowanej przez Drzwi Otwarte,
+          rozważ dodanie pozostałej kopii do kolekcji zaimportowanego archiwum. Sprawdź
+          FAQ AO3: %{faq_url}, aby dowiedzieć się jak usuwać prace lub dodawać je
+          do kolekcji.'
+      subject: "[%{app_name}] Opublikowane prace"
+      work_info:
+        html: "%{work_link} (%{fandom})"
+        text:
+          no_fandom: '- "%{work_title}" (%{work_url})'
+          with_fandom: '- "%{work_title}" (%{work_url}) (%{fandom})'
+      works_by: 'Poniższe prace napisane były przez konto połączone z tym emailem:
+        %{email}'
     creatorship_notification_archivist:
       explanation: Ponieważ działa w zakresie swoich oficjalnych uprawnień archiwisty
         Open Doors (Drzwi Otwartych), może dodać Cię bez wysłania do Ciebie prośby
@@ -358,18 +930,18 @@ pl:
         edit_series: edytować serię
         edit_work: edytować pracę
         remove_chapter: Jeśli dodano Cię przez przypadek lub nie chcesz by wymieniano
-          Cię jako twórcę, możesz %{edit_chapter_link} aby usunąć siebie jako twórcę.
+          Cię jako twórcę, możesz %{edit_chapter_link}, aby usunąć siebie jako twórcę.
         remove_series: Jeśli dodano Cię przez przypadek lub nie chcesz by wymieniano
-          Cię jako twórcę, możesz %{edit_series_link} aby usunąć siebie jako twórcę.
+          Cię jako twórcę, możesz %{edit_series_link}, aby usunąć siebie jako twórcę.
         remove_work: Jeśli dodano Cię przez przypadek lub nie chcesz by wymieniano
-          Cię jako twórcę, możesz %{edit_work_link} aby usunąć siebie jako twórcę.
+          Cię jako twórcę, możesz %{edit_work_link}, aby usunąć siebie jako twórcę.
       intro_chapter: 'Użytkownik %{archivist} dodał/a twój pseudonim %{pseud} jako
         współtwórcę następującego rozdziału:'
       intro_series: 'Użytkownik %{archivist} dodał Twój pseudonim %{pseud} jako współtwórcę
         następującej serii:'
       intro_work: 'Użytkownik %{archivist} dodał Twój pseudonim %{pseud} jako współtwórcę
         poniższej pracy:'
-      subject: "[%{app_name}] Powiadomienie od archiwisty o współtworzeniu"
+      subject: "[%{app_name}] Archiwista dodał Cię jako współtwórcę"
       text:
         creation: "%{title} (%{url}) autorstwa %{pseuds}"
         remove_chapter: 'Jeśli dodano Cię przez przypadek lub nie chcesz by wymieniano
@@ -381,22 +953,45 @@ pl:
         remove_work: 'Jeśli dodano Cię przez przypadek lub nie chcesz by wymieniano
           Cię jako twórcę, możesz edytować tę pracę, aby usunąć siebie jako twórcę:
           %{url}'
+    creatorship_notification:
+      explanation: Gdy jesteś współtwórcą pracy, możesz zostać dodana/y do nowych
+        rozdziałów bez względu na twoje ustawienia współtworzenia. Będziesz również
+        dodana/y do wszelkich serii, do których należy praca.
+      html:
+        creation: "%{creation_link} autorstwa %{pseud_links}"
+        edit_chapter: edytować rozdział
+        edit_series: edytować serię
+        remove_chapter: Jeśli dodano cię przez pomyłkę lub nie chcesz widnieć jako
+          współtwórca, możesz %{edit_chapter_link}, by usunąć siebie jako twórcę.
+        remove_series: Jeśli dodano cię przez pomyłkę lub nie chcesz widnieć jako
+          współtwórca, możesz %{edit_series_link}, by usunąć siebie jako twórcę.
+      intro_chapter: 'Użytkownik %{adding_user} dodał twój pseudonim %{pseud} jako
+        współtwórcę następującego rozdziału:'
+      intro_series: 'Użytkownik %{adding_user} dodał twój pseudonim %{pseud} jako
+        współtwórcę następującej serii:'
+      subject: "[%{app_name}] Dodano cię jako współautora"
+      text:
+        creation: "%{title} (%{url}) autorstwa %{pseuds}"
+        remove_chapter: 'Jeśli dodano cię przez pomyłkę lub nie chcesz widnieć jako
+          współtwórca, możesz edytować rozdział, by usunąć siebie jako twórcę: %{url}'
+        remove_series: 'Jeśli dodano cię przez pomyłkę lub nie chcesz widnieć jako
+          współtwórca, możesz edytować serię, by usunąć siebie jako twórcę: %{url}'
     creatorship_request:
       html:
         creation: "%{creation_link} autorstwa %{pseud_links}"
-        instructions: Możesz zaakceptować lub odrzucić tę propozycję na Twojej stronie
+        instructions: Możesz zaakceptować lub odrzucić tę propozycję na twojej stronie
           %{page_name}.
         page_name: Co-Creator Requests (Propozycji Współtworzenia)
-      intro_chapter: 'Użytkownik %{inviting_user} zaprasza Twój pseudonim %{pseud}
+      intro_chapter: 'Użytkownik %{inviting_user} zaprasza twój pseudonim %{pseud}
         do dołączenia do listy współtwórców poniższego rozdziału:'
-      intro_series: 'Użytkownik %{inviting_user} zaprasza Twój pseudonim %{pseud}
+      intro_series: 'Użytkownik %{inviting_user} zaprasza twój pseudonim %{pseud}
         do dołączenia do listy współtwórców poniższej serii:'
-      intro_work: 'Użytkownik %{inviting_user} zaprasza Twój pseudonim %{pseud} do
+      intro_work: 'Użytkownik %{inviting_user} zaprasza twój pseudonim %{pseud} do
         dołączenia do listy współtwórców poniższej pracy:'
-      subject: "[%{app_name}] Propozycja współtworzenia"
+      subject: "[%{app_name}] Otrzymałeś/aś propozycję współtworzenia"
       text:
         creation: "%{title} (%{url}) autorstwa %{pseuds}"
-        instructions: 'Możesz zaakceptować lub odrzucić tę propozycję na Twojej stronie
+        instructions: 'Możesz zaakceptować lub odrzucić tę propozycję na twojej stronie
           Co-Creator Requests (Propozycji Współtworzenia): %{url}'
     delete_work_notification:
       attachment: Dołączamy do wglądu kopię Twojej pracy.
@@ -411,144 +1006,175 @@ pl:
         text: Jeśli masz jakiekolwiek pytania, prosimy %{support} (%{url}).
       subject: "[%{app_name}] Twoja praca została usunięta"
       support: skontaktuj się ze Wsparciem
-    invitation_to_claim:
-      access:
-        text: W zależności od archiwum, Twoje prace mogły zostać zaimportowane z ograniczeniem
-          dostępności wyłącznie do zarejestrowanych użytkowników (aby utrzymać je
-          poza zasięgiem wyszukiwania w Google). W takim wypadku prace będą osiągalne
-          tylko dla zalogowanych użytkowników, o ile nie zdecydujesz się uczynić je
-          ogólnodostępnymi. Aby uzyskać pomoc w odblokowaniu, osieroceniu bądź usunięciu
-          Twoich prac, prosimy skontaktuj się ze Wsparciem AO3.
-      claim_or_remove:
-        html: Tutaj przejmij lub usuń swoje prace.
-        text: 'Tutaj przejmij lub usuń swoje prace: %{claim_url}'
-      email_tips: W razie kontaktowania się z nami, prosimy o dodanie adresów mailowych
-        zawierających @transformativeworks.org do listy zaufanych nadawców oraz o
-        sprawdzenie, czy nasza odpowiedź nie znajduje się w folderze spam.
-      html:
-        ao3_news: Aktualnościach AO3
-        contact_open_doors: skontaktowanie się z Drzwiami Otwartymi
-        contact_support: skontaktuj się ze Wsparciem AO3
-        faq_page: stronie FAQ
-        tutorial_page: stronie samouczka
-      introduction:
-        text: Otrzymałaś/eś tego e-maila z ponieważ Drzwi Otwarte (%{open_doors_link})
-          niedawno  dokonały importu archiwum do %{app_name} (%{app_short_name} -
-          %{app_url}), i wierzymy, że poniższe prace należą do Ciebie. Chcielibyśmy
-          dać Ci szansę przejęcia (lub usunięcia/osierocenia) tych prac, jeśli sobie
-          tego zażyczysz. A jeśli nie posiadasz jeszcze konta pod innym adresem e-mail,
-          chcielibyśmy zaprosić Cię na pokład!
-      mistake:
-        text: Jeśli nastąpiła pomyłka i poniższe prace nie należą do Ciebie, nie usuwaj
-          ich! Prosimy o skontaktowanie się z Drzwiami Otwartymi (%{open_doors_link}),
-          a my wszystko uporządkujemy.
-      more_info:
-        text: Ogłoszenia o ostatnich działaniach możesz przeczytać w Aktualnościach
-          AO3 (%{news_link}), a więcej informacji znajdziesz na stronie FAQ Drzwi
-          Otwartych (%{open_doors_faq_link}) oraz stronach samouczka (%{open_doors_tutorial_link}).
-          W przypadku pytań, na które nie znalazłaś/eś odpowiedzi w FAQ, samouczku
-          ani tym e-mailu, prosimy skontaktuj się ze Wsparciem poprzez stronę %{support_link}.
-      other_works:
-        text: Jeśli na zaimportowanym archiwum posiadasz inne prace, przypisane do
-          adresu e-mail, do którego nie masz już dostępu, prosimy o skontaktowanie
-          się z Drzwiami Otwartymi i podanie jakichkolwiek informacji, mogących pomóc
-          w potwierdzeniu Twoich roszczeń.
-      questions:
-        text: W razie dalszych wątpliwości, prosimy skontaktuj się ze Wsparciem AO3
-          przez stronę %{support_link}.
-      redirects: Aby zachować listy z rekomendacjami oraz zakładki, adres internetowy
-        zaimportowanego archiwum może przez jakiś czas jeszcze przekierowywać do zaimportowanej
-        kopii (dla pewności, sprawdź post z ogłoszeniem dotyczącym Twojego archiwum).
-        Jeśli już zamieściłaś/eś kopie tych prac i NIE użyłaś/eś funkcji importowania
-        z URL, na archiwum znajdą się dwie kopie tej samej pracy.
-      subject: "[%{app_name}] Zaproszenie do przejęcia prac"
-      unwanted:
-        text: Jeśli powyższe prace należą do Ciebie, ale nie chcesz ich przejąć, możesz
-          je osierocić (wówczas pozostaną one dostępne na AO3, lecz Twój pseudonim
-          zostania z nich usunięty) lub skasować (by zostały całkowicie usunięte z
-          AO3). Aby usunąć lub osierocić prace nie musisz dodawać ich do żadnego konta
-          - możesz zrobić to bezpośrednio z powyższego linku do przejęcia. (Żeby uzyskać
-          wsparcie, prosimy skontaktuj się ze Wsparciem poprzez stronę %{support_link}.)
-      update_redirect:
-        text: Jeśli wolisz, żeby Drzwi Otwarte zaktualizowały link przekierowujący
-          tak, aby prowadził do już istniejącej pracy, prosimy o usunięcie zaimportowanej
-          kopii i skontaktowanie się z Drzwiami Otwartymi przez stronę %{open_doors_link},
-          podając nazwę swojego konta AO3, nazwę konta na importowanym archiwum, oraz
-          tytuł i URL pracy, do której ma prowadzić link. (Jeśli dotyczy to kilku
-          prac, możesz wyliczyć je wszystkie w jednej wiadomości).
-      uploaded_list: 'W zamieszczonych pracach znalazły się:'
-    invite_increase_notification:
-      html:
-        body:
-          few: Masz %{count} nowe zaproszenia, które mogą być użyte do stworzenia
-            nowych kont na AO3. Możesz zaprosić kogoś przez %{invitation_page_link}.
-          many: Masz %{count} nowych zaproszeń, które mogą być użyte do stworzenia
-            nowych kont na AO3. Możesz zaprosić kogoś przez %{invitation_page_link}.
-          one: Masz %{count} nowe zaproszenie, które może być użyte do stworzenia
-            nowego konta na AO3. Możesz zaprosić kogoś przez %{invitation_page_link}.
-      invitation_page_link_text: swoją stronę Invitations (Zaproszenia)
-      subject: "[%{app_name}] Nowe zaproszenia"
-      text:
-        body:
-          few: Masz %{count} nowe zaproszenia, które mogą być użyte do stworzenia
-            nowych kont na AO3. Możesz zaprosić kogoś przez swoją stronę Invitations
-            (Zaproszenia) (%{invitation_page_url}).
-          many: Masz %{count} nowych zaproszeń, które mogą być użyte do stworzenia
-            nowych kont na AO3. Możesz zaprosić kogoś przez swoją stronę Invitations
-            (Zaproszenia) (%{invitation_page_url}).
-          one: Masz %{count} nowe zaproszenie, które może być użyte do stworzenia
-            nowego konta na AO3. Możesz zaprosić kogoś przez swoją stronę Invitations
-            (Zaproszenia) (%{invitation_page_url}) .
-    invite_request_declined:
-      main:
-        few: Z przykrością informujemy, że Twoja prośba o %{count} nowe zaproszenia
-          w chwili obecnej nie może zostać zrealizowana.
-        many: Z przykrością informujemy, że Twoja prośba o %{count} nowych zaproszeń
-          w chwili obecnej nie może zostać zrealizowana.
-        one: Z przykrością informujemy, że Twoja prośba o nowe zaproszenie w chwili
-          obecnej nie może zostać zrealizowana.
-      reason: 'Treść Twojej prośby:'
-      subject: "[%{app_name}] Prośba o dodatkowe zaproszenia została odrzucona"
+    invited_to_collection_notification:
+      approve:
+        collection_items_page: strony Collection Items (Elementy Kolekcji)
+        html: Żeby zatwierdzić prośbę lub odmówić, przejdź do swojej %{collection_items_page_link}.
+        text: 'Żeby zatwierdzić prośbę lub odmówić, przejdź do swojej strony Collection
+          Items (Elementy Kolekcji): %{collection_items_page_url}.'
+      subject: "[%{app_name}][%{collection_title}] Prośba o dodanie pracy do kolekcji"
+      would_like_to_include:
+        html: Osoby zarządzające kolekcją %{collection_link} proszą o możliwość dodania
+          twojej pracy %{work_link} do swojej kolekcji!
+        text: Osoby zarządzające kolekcją "%{collection_title}" (%{collection_url})
+          proszą o możliwość dodania twojej pracy "%{work_title}" (%{work_url}) do
+          swojej kolekcji!
+    prompter_notification:
+      a_response_to_your_prompt:
+        collection:
+          html: Odpowiedź na Twój prompt została opublikowana w kolekcji %{collection_link}
+            na AO3!
+          text: Odpowiedź na Twój prompt została opublikowana w kolekcji "%{collection_title}"
+            (%{collection_url}) na AO3!
+        no_collection: Odpowiedź na Twój prompt została opublikowana na AO3!
+      subject: "[%{app_name}] Odpowiedź na Twój prompt"
     recipient_notification:
-      html:
-        collection: W kolekcji %{collection_link} na AO3 opublikowano pracę, będącą
-          prezentem dla Ciebie!
+      collection:
+        html: W kolekcji %{collection_link} na AO3 opublikowano pracę, będącą prezentem
+          dla Ciebie!
+        text: W kolekcji "%{collection_title}" (%{collection_url}) na AO3 opublikowano
+          pracę, będącą prezentem dla Ciebie!
       no_collection: Na AO3 opublikowano pracę, będącą prezentem dla Ciebie!
       subject:
         collection: "[%{app_name}][%{collection_title}] Obdarowano Cię pracą w %{collection_title}"
         no_collection: "[%{app_name}] Obdarowano Cię pracą"
-      text:
-        collection: W kolekcji "%{collection_title}" (%{collection_url}) na AO3 opublikowano
-          pracę, będącą prezentem dla Ciebie!
-    signup_notification:
-      activate:
-        html: Prosimy, %{activate_account_link}.
-        text: 'Prosimy o aktywację konta: %{activate_account_url}'
-      activate_your_account: aktywuj swoje konto
-      admin_posts: archiwalnych postach adminów
-      bye: Mamy nadzieję, że jesteś zadowolona/y z Archiwum.
-      contact_support: skontaktuj się z naszym zespołem Wsparcia
-      faq: FAQ
-      features:
-        html: Kiedy twoje konto będzie już działać, możesz publikować swoje prace,
-          ustawić subskrypcje, by dostawać powiadomienia mailowe, kiedy twój/a ulubiony
-          autor/ka coś opublikuje lub ulubione prace zostaną zaktualizowane, ustawić
-          preferencje, by spersonalizować wygląd strony i to jak działa ona dla ciebie,
-          śledzić prace czytane w Archiwum za pomocą historii oraz wiele innych.
-        text: Kiedy twoje konto będzie już działać, możesz publikować swoje prace,
-          ustawić subskrybcje, by dostać powiadomienie mailowe, kiedy twój/a ulubiony
-          autor/ka coś opublikuje lub ulubione prace zostaną zaktualizowane, ustawić
-          preferencje, by spersonalizować wygląd strony i to jak działa ona dla ciebie,
-          śledzić prace czytane w Archiwum za pomocą historii oraz wiele innych.
-      information:
-        html: Możesz znaleźć wiele informacji i rad na temat używania Archiwum w naszym
-          %{faq_link}. Najnowsze wiadomości o rozwoju strony znajdziesz w naszych
-          %{admin_posts_link}. Jeśli potrzebujesz pomocy, natkniesz się na bugi lub
-          masz inne pytania lub komentarze, prosimy  %{contact_support_link}, który
-          jest zawsze chętny do pomocy.
-        text: Możesz znaleźć wiele informacji i rad na temat używania Archiwum w naszym
-          %{faq_url}. Najnowsze wiadomości o rozwoju strony znajdziesz w naszych %{admin_posts_url}.
-          Jeśli potrzebujesz pomocy, natkniesz się na bugi lub masz inne pytania lub
-          komentarze, prosimy  %{contact_support_url}, którzy są zawsze chętni do
-          pomocy.
-      welcome: Witaj w Naszym Własnym Archiwum, %{login}!
+    related_work_notification:
+      anonymous: anonimowego twórcy
+      approve:
+        html: Potwierdź powiązanie i dodaj w swojej pracy link do tej pracy.
+        text: 'Potwierdź powiązanie i dodaj w swojej pracy link do tej pracy: %{related_work_url}'
+      can_come_back: "(Możesz wrócić do tej strony później, jeśli zmienisz zdanie.)"
+      subject: "[%{app_name}] Powiadomienie związane z pracą"
+      work_listed:
+        html: Twoja praca %{work_link} została wymieniona jako inspiracja dla pracy
+          %{related_work_link} autorstwa %{work_creators}.
+        text: Twoja praca "%{work_title}" (%{work_url}) została wymieniona jako inspiracja
+          dla pracy "%{related_work_title}" (%{related_work_url}) autorstwa %{work_creators}.
+  users:
+    mailer:
+      confirmation_instructions:
+        confirm_by:
+          html: Jeśli nie potwierdzisz tej zmiany do %{date}, link z tej wiadomości
+            wygaśnie i wymagane będzie ponowne %{email_change_form_link}.
+          text: 'Jeśli nie potwierdzisz tej zmiany do %{date}, link z tej wiadomości
+            wygaśnie i wymagane będzie ponowne przesłanie formularza zmiany adresu
+            email: %{email_change_form_link}.'
+        confirm_email_change: potwierdź zmianę adresu email
+        did_not_make_request: Jeśli nie zleciłaś/eś tej zmiany, możesz bezpiecznie
+          zignorować i usunąć tę wiadomość. Ktoś inny mógł wpisać Twój adres email
+          przez przypadek.
+        email_change_form: przesłanie formularza zmiany adresu email
+        made_request:
+          html:
+            few: Jeśli to Ty zainicjowałaś/eś tę zmianę, zaloguj się i %{confirm_email_change_link}
+              w ciągu %{count} dni.
+            many: Jeśli to Ty zainicjowałaś/eś tę zmianę, zaloguj się i %{confirm_email_change_link}
+              w ciągu %{count} dni.
+            one: Jeśli to Ty zainicjowałaś/eś tę zmianę, zaloguj się i %{confirm_email_change_link}
+              w ciągu %{count} dnia.
+          text:
+            few: 'Jeśli to Ty zainicjowałaś/eś tę zmianę, zaloguj się i potwierdź
+              zmianę swojego adresu email w ciągu %{count} dni: %{confirm_email_change_url}.'
+            many: 'Jeśli to Ty zainicjowałaś/eś tę zmianę, zaloguj się i potwierdź
+              zmianę swojego adresu email w ciągu %{count} dni: %{confirm_email_change_url}.'
+            one: 'Jeśli to Ty zainicjowałaś/eś tę zmianę, zaloguj się i potwierdź
+              zmianę swojego adresu email w ciągu %{count} dnia: %{confirm_email_change_url}.'
+        request_to_change_email_html: Zlecono zmianę adresu email, powiązanego z Twoim
+          kontem %{app_name}, na ten adres email.
+        subject: "[%{app_name}] Potwierdź zmianę adresu email"
+      password_change:
+        changed: Hasło do twojego konta %{app_name} zostało zmienione dnia %{date}.
+        did_not_make_change:
+          contact_policy_abuse: skontaktuj się z Zasadami i Nadużyciami
+          html: Jeśli to nie Ty dokonałaś/eś tej zmiany, ktoś inny może mieć dostęp
+            do Twojego konta %{app_name}. Prosimy %{reset_password_link} lub %{contact_policy_abuse_link}.
+          reset_password: zresetuj swoje hasło teraz
+          text: 'Jeśli to nie Ty nie dokonałaś/eś tej zmiany, ktoś inny może mieć
+            dostęp do Twojego konta %{app_name}. Prosimy, zresetuj swoje hasło teraz
+            (%{reset_password_url}) lub skontaktuj się z Zasadami i Nadużyciami: %{contact_policy_abuse_url}.'
+        made_change:
+          contact_support: skontaktuj się ze Wsparciem
+          html: Jeśli to Ty dokonałaś/eś tej zmiany, możesz %{login_link} lub %{reset_password_link},
+            jeśli go nie pamiętasz. Jeśli doświadczasz problemów technicznych, prosimy
+            %{contact_support_link}.
+          login: zalogować się swoim nowym hasłem
+          reset_password: zresetować hasło
+          text: 'Jeśli to Ty dokonałaś/eś tej zmiany, możesz zalogować się swoim nowym
+            hasłem (%{login_url}) lub zresetować hasło, jeśli go nie pamiętasz (%{reset_password_url}).
+            Jeśli doświadczasz problemów technicznych, prosimy skontaktuj się ze Wsparciem:
+            %{contact_support_url}'
+        subject: "[%{app_name}] Twoje hasło zostało zmienione"
+      reset_password_instructions:
+        change_your_password: zmienić swoje hasło
+        choose_new_password_imperative: skorzystaj z tego linku w celu utworzenia
+          nowego hasła
+        choose_new_password_modal: skorzystać z tego linku, żeby wybrać nowe hasło
+        contact_policy_abuse: skontaktowanie się z Zasadami i Nadużyciami
+        contact_policy_abuse_instructions:
+          html: Jeśli z innych przyczyn uważasz, że ktoś jeszcze ma obecnie dostęp
+            do Twojego konta %{app_name}, prosimy o {contact_policy_abuse_link} ze
+            wszystkimi istotnymi informacjami.
+          text: 'Jeśli z innych przyczyn uważasz, że ktoś jeszcze ma obecnie dostęp
+            do Twojego konta %{app_name}, prosimy o skontaktowanie się z Zasadami
+            i Nadużyciami ze wszystkimi istotnymi informacjami: {contact_policy_abuse_url}.'
+        contact_support: skontaktuj się ze Wsparciem
+        ignore_if_not_requested:
+          html: "%{safely_ignore_bold} Ktoś mógł przez pomyłkę wprowadzić Twój adres
+            email."
+          safely_ignore: Jeżeli to nie Ty przesłałaś/eś tę prośbę, możesz bezpiecznie
+            zignorować ten email.
+          text: Jeżeli to nie Ty przesłałaś/eś tę prośbę, możesz bezpiecznie zignorować
+            ten email. Ktoś mógł przez pomyłkę wprowadzić Twój adres email.
+        instructions:
+          html: "%{intro_bold} Jeśli link z tej wiadomości email utracił ważność,
+            koniecznym będzie %{new_password_reset_link}. Jeśli wystąpiły trudności
+            techniczne, prosimy odczekaj kilka godzin i spróbuj ponownie. Jeśli trwa
+            to dłużej niż dzień, %{contact_support_link} po dalszą pomoc."
+          intro:
+            few: Jeżeli to Ty przesłałaś/eś tę prośbę, prosimy w ciągu %{count} dni
+              %{choose_new_password_link_imperative}.
+            many: Jeżeli to Ty przesłałaś/eś tę prośbę, prosimy w ciągu %{count} dni
+              %{choose_new_password_link_imperative}.
+            one: Jeżeli to Ty przesłałaś/eś tę prośbę, prosimy w ciągu %{count} dnia
+              %{choose_new_password_link_imperative}.
+          text:
+            few: 'Jeżeli to Ty przesłałaś/eś tę prośbę, prosimy w ciągu %{count} dni
+              skorzystaj z tego linku w celu utworzenia nowego hasła: %{choose_new_password_url}.
+              Jeśli link z tej wiadomości email utracił ważność, koniecznym będzie
+              przesłanie nowej prośby o zresetowanie hasła: %{new_password_reset_url}.
+              Jeśli wystąpiły trudności techniczne, prosimy odczekaj kilka godzin
+              i spróbuj ponownie. Jeśli trwa to dłużej niż dzień, skontaktuj się ze
+              Wsparciem po dalszą pomoc: %{contact_support_url}.'
+            many: 'Jeżeli to Ty przesłałaś/eś tę prośbę, prosimy w ciągu %{count}
+              dni skorzystaj z tego linku w celu utworzenia nowego hasła: %{choose_new_password_url}.
+              Jeśli link z tej wiadomości email utracił ważność, koniecznym będzie
+              przesłanie nowej prośby o zresetowanie hasła: %{new_password_reset_url}.
+              Jeśli wystąpiły trudności techniczne, prosimy odczekaj kilka godzin
+              i spróbuj ponownie. Jeśli trwa to dłużej niż dzień, skontaktuj się ze
+              Wsparciem po dalszą pomoc: %{contact_support_url}.'
+            one: 'Jeżeli to Ty przesłałaś/eś tę prośbę, prosimy w ciągu %{count} dnia
+              skorzystaj z tego linku w celu utworzenia nowego hasła: %{choose_new_password_url}.
+              Jeśli link z tej wiadomości email utracił ważność, koniecznym będzie
+              przesłanie nowej prośby o zresetowanie hasła: %{new_password_reset_url}.
+              Jeśli wystąpiły trudności techniczne, prosimy odczekaj kilka godzin
+              i spróbuj ponownie. Jeśli trwa to dłużej niż dzień, skontaktuj się ze
+              Wsparciem po dalszą pomoc: %{contact_support_url}.'
+        intro: Ktoś wysłał prośbę o zresetowanie hasła dla Twojego konta %{app_name}.
+        new_password_reset: przesłanie nowej prośby o zresetowanie hasła
+        reset_emails_clarification:
+          html: Otrzymywanie emaili o prośbie o reset hasła nie musi koniecznie oznaczać,
+            że Twoje konto %{app_name} jest zagrożone. Dopóki jesteś jedyną osobą
+            mającą dostęp do Twojego konta email, z Twoim kontem %{app_name} nic się
+            nie stanie, a Twoje hasło nie zostanie zmienione tylko dlatego, że otrzymałaś/eś
+            tę wiadomość. Jednakże, nadal możesz %{choose_new_password_link_modal},
+            lub zalogować się i %{change_your_password_link}. Każda z tych opcji spowoduje
+            wylogowanie Twojego konta ze wszystkich sesji na wszystkich urządzeniach.
+          text: 'Otrzymywanie emaili o prośbie o reset hasła nie musi koniecznie oznaczać,
+            że Twoje konto %{app_name} jest zagrożone. Dopóki jesteś jedyną osobą
+            mającą dostęp do Twojego konta email, z Twoim kontem %{app_name} nic się
+            nie stanie, a Twoje hasło nie zostanie zmienione tylko dlatego, że otrzymałaś/eś
+            tę wiadomość. Jednakże nadal możesz skorzystać z tego linku, żeby wybrać
+            nowe hasło (%{choose_new_password_url}), lub zalogować się i zmienić swoje
+            hasło: %{change_your_password_url}. Każda z tych opcji spowoduje wylogowanie
+            Twojego konta ze wszystkich sesji na wszystkich urządzeniach.'
+        subject: "[%{app_name}] Reset hasła"

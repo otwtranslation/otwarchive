@@ -53,6 +53,7 @@ es:
           text: 'Leer todos los comentarios "%{title}": %{url}'
         tag:
           html: 'Leer todos los comentarios en %{tag}: %{url}'
+          text: 'Leer todos los comentarios en %{tag}: %{url}'
       reply:
         html: Responder a este comentario
         text: 'Responder este comentario: %{url}'
@@ -212,6 +213,76 @@ es:
         other: "[%{app_name}] Respuesta editada a tu comentario en %{title}"
         tag: "[%{app_name}] Respuesta editada a tu comentario en la etiqueta %{name}"
       you_wrote: 'Escribiste:'
+  gift_exchange_mailer:
+    assignment_default_notification:
+      assign_pinch_hitter:
+        collection_assignments_page: página de tareas de la colección
+        html: Puedes asignar unx suplente en la %{collection_assignments_page_link}.
+        text: 'Puedes asignar unx suplente en la página de tareas en la colección:
+          %{collection_assignments_page_url}.'
+      defaulted_on_assignment:
+        html: "%{offer_byline} ha incumplido su tarea para %{request_byline} en tu
+          intercambio de regalos %{collection_link}."
+        text: '%{offer_byline} ha incumplido su tarea para %{request_byline} en tu
+          intercambio de regalos "%{collection_title}" (%{collection_url}).'
+      subject: "[%{app_name}][%{collection_title}] Tarea incumplida por %{offer_byline}"
+    assignments_sent_notification:
+      all_sent_out:
+        html: Todas las tareas para tu intercambio de regalos %{collection_link} han
+          sido enviadas.
+        text: Todas las tareas para tu intercambio de regalos "%{collection_title}"
+          (%{collection_url}) han sido enviadas
+      subject: "[%{app_name}][%{collection_title}] Tareas enviadas"
+    invalid_signup_notification:
+      found_invalid:
+        html: Hemos encontrado registros inválidos en tu intercambio de regalos %{collection_link}.
+          No se pueden generar combinaciones potenciales hasta que no se corrijan.
+        text: Hemos encontrado registros inválidos en tu intercambio de regalos "%{collection_title}"
+          (%{collection_url}). No se pueden generar combinaciones potenciales hasta
+          que no se corrijan.
+      see_details:
+        challenge_matching_help: la información de ayuda sobre combinaciones de tu
+          reto
+        html: Los registros inválidos pueden ser duplicados, o pueden no haber cubierto
+          los requisitos que estableciste para tu reto. Desafortunadamente, no hay
+          una manera automática de resolverlo, así que tendrás que editarlos manualmente
+          o eliminarlos. Para más detalles, revisa
+        text: 'Los registros inválidos puede ser duplicados, o pueden no haber cubierto
+          los requisitos que marcaste en tu reto. Desafortunadamente, no hay una manera
+          automática de resolverlo, así que tendrás que editarlos manualmente o eliminarlos.
+          Para más detalles, revisa la información de ayuda sobre combinaciones de
+          tu reto: %{challenge_matching_help_url}.'
+      signup: 'Registro #%{signup_id}'
+      signups_here: 'Estos son los registros inválidos:'
+      subject: "[%{app_name}][%{collection_title}] Registros inválidos encontrados"
+    no_potential_matches_notification:
+      generation_finished:
+        html: Ha finalizado la generación de combinaciones posibles para %{collection_link}.
+          Desafortunadamente, no se encontraron combinaciones posibles.
+        text: Ha finalizado la generación de combinaciones posibles para "%{collection_title}"
+          (%{collection_url}). Desafortunadamente, no se encontraron combinaciones
+          posibles.
+      please_try_again:
+        html: Por favor, actualiza la %{match_settings_link} de tu intercambio de
+          regalos y vuelve a generar posibles combinaciones.
+        match_settings: Configuración de número mínimo de combinaciones
+        text: Por favor, actualiza la configuración de número mínimo de combinaciones
+          (%{match_settings_url}) de tu intercambio de regalos y vuelve a generar
+          posibles combinaciones.
+      subject: "[%{app_name}][%{collection_title}] No se encontró combinación posible"
+    potential_match_generation_notification:
+      finished_generating:
+        html: Hemos terminado de generar las potenciales tareas para tu intercambio
+          de regalos {collection_link}.
+        text: Hemos terminado de generar las potenciales tareas para tu intercambio
+          de regalos "%{collection_title}" (%{collection_url}).
+      matches_available:
+        html: Las potenciales combinaciones y conjuntos de tareas están disponibles
+          en la %{matching_page_link}.
+        matching_page: página de Matching (Combinaciones) del intercambio de regalos
+        text: 'Las potenciales combinaciones y conjuntos de tareas están disponibles
+          en la página de Matching (Combinaciones) del intercambio de regalos: %{matching_page_url}.'
+      subject: "[%{app_name}][%{collection_title}] Generación de potencial tarea completada"
   help:
     preferences_locale:
       locale:
@@ -259,6 +330,13 @@ es:
       creation:
         attribution:
           anon: de Anónimo
+          named:
+            html:
+              one: por %{creator_links}
+              other: por %{creator_links}
+            text:
+              one: por %{creators}
+              other: por %{creators}
         link_with_word_count: "%{creation_link} (%{word_count})"
         title_with_chapter_number: Capítulo %{position} de %{title}
         title_with_word_count: '"%{creation_title}" (%{word_count})'
@@ -289,6 +367,7 @@ es:
       greeting:
         formal:
           addressed_html: Hola %{name},
+          unaddressed: "¡Hola!"
         informal:
           addressed_html: "¡Hola %{name}!"
         introductory: Saludos de parte del Archive of Our Own – AO3 (Un Archivo Propio)
@@ -298,6 +377,9 @@ es:
         open_doors: El equipo de Open Doors (Puertas Abiertas)
         parent_org: Organization for Transformative Works – OTW (Organización para
           las Obras Transformativas)
+  preferences:
+    index:
+      locale_help_title: Ayuda para preferencias ubicación
   roles:
     anonymous_creator: Creadorx anónimx
     commenter_name:
@@ -540,6 +622,9 @@ es:
               html:
                 one: "%{creators} publicó una obra nueva:"
                 other: "%{creators} publicaron una obra nueva:"
+              text:
+                one: "%{creators} publicó una obra nueva:"
+                other: "%{creators} publicaron una obra nueva:"
       subject:
         anon:
           chapter:
@@ -553,6 +638,11 @@ es:
                 de %{work_title} en la serie %{series_title} %{more}"
               one_entry: "[%{app_name}] Anónimo publicó el capítulo %{chapter_position}
                 de %{work_title} en la serie %{series_title}"
+            work:
+              multiple_entries: "[%{app_name}] Anónimo publicó %{work_title} en la
+                serie %{series_title} %{more}"
+              one_entry: "[%{app_name}] Anónimo publicó %{work_title} en la serie
+                %{series_title}"
         more:
           one: y %{count} más
           other: y %{count} más
@@ -997,6 +1087,7 @@ es:
         change_your_password: cambiar tu contraseña
         choose_new_password_imperative: utiliza este enlace para elegir una nueva
           contraseña
+        choose_new_password_modal: utilizar este enlace para cambiar tu contraseña
         contact_policy_abuse: ponte en contacto con Políticas y Prevención de Abuso
         contact_policy_abuse_instructions:
           html: Si tienes motivos para creer que alguien más consiguió acceder a tu

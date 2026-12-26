@@ -52,6 +52,7 @@ de:
           text: 'Lies alle Kommentare für "%{title}": %{url}'
         tag:
           html: 'Lies alle Kommentare für %{tag}: %{url}'
+          text: 'Lies alle Kommentare für %{tag}: %{url}'
       reply:
         html: Antworte auf diesen Kommentar
         text: 'Antworte auf diesen Kommentar: %{url}'
@@ -231,6 +232,78 @@ de:
         other: "[%{app_name}] Bearbeitete Antwort auf deinen Kommentar für %{title}"
         tag: "[%{app_name}] Bearbeitete Antwort auf deinen Kommentar den Tag %{name}"
       you_wrote: 'Du hast geschrieben:'
+  gift_exchange_mailer:
+    assignment_default_notification:
+      assign_pinch_hitter:
+        collection_assignments_page: Aufgaben-Seite der Sammlung
+        html: Auf der %{collection_assignments_page_link} kannst du eine Ersatzperson
+          bestimmen.
+        text: 'Auf der Aufgaben-Seite der Sammlung kannst du eine Ersatzperson bestimmen:
+          %{collection_assignments_page_url}.'
+      defaulted_on_assignment:
+        html: '%{offer_byline} hat die Aufgabe für %{request_byline} in deinem Geschenkaustausch
+          %{collection_link} als "nicht erfüllt" markiert.'
+        text: '%{offer_byline} hat die Aufgabe für %{request_byline} in deinem Geschenkaustausch
+          "%{collection_title}" (%{collection_url}) als "nicht erfüllt" markiert.'
+      subject: '[%{app_name}][%{collection_title}] Die Aufgabe von %{offer_byline}
+        wurde als "nicht erfüllt" markiert'
+    assignments_sent_notification:
+      all_sent_out:
+        html: Alle Aufgaben für deinen Geschenkaustausch %{collection_link} wurden
+          versendet.
+        text: Alle Aufgaben für deinen Geschenkaustausch "%{collection_title}" (%{collection_url})
+          wurden versendet.
+      subject: "[%{app_name}][%{collection_title}] Aufgaben versendet"
+    invalid_signup_notification:
+      found_invalid:
+        html: Wir haben in deinem Geschenkaustausch %{collection_link} einige ungültige
+          Anmeldungen gefunden. Solange diese nicht bereinigt wurden, können keine
+          potenziellen Übereinstimmungen generiert werden.
+        text: 'Wir haben in deinem Geschenkaustausch "%{collection_title}" einige
+          ungültige Anmeldungen gefunden: (%{collection_url}). Solange diese nicht
+          bereinigt wurden, können keine potenziellen Zuteilungen generiert werden.'
+      see_details:
+        challenge_matching_help: Hilfe zum Challenge-Matching
+        html: Ungültige Anmeldungen können Duplikate sein oder die von dir festgelegten
+          Anforderungen nicht erfüllen. Leider gibt es keine Möglichkeit, die betroffenen
+          Anmeldungen automatisch zu korrigieren, sodass du sie manuell bearbeiten
+          oder löschen musst. Weitere Informationen findest du unter %{challenge_matching_help_link}.
+        text: 'Ungültige Anmeldungen können Duplikate sein oder die von dir festgelegten
+          Anforderungen nicht erfüllen. Leider gibt es keine Möglichkeit, die betroffenen
+          Anmeldungen automatisch zu korrigieren, sodass du sie manuell bearbeiten
+          oder löschen musst. Weitere Informationen findest du in der Hilfe zum Challenge-Matching:
+          %{challenge_matching_help_url}.'
+      signup: 'Anmeldung #%{signup_id}'
+      signups_here: 'Hier sind die ungültigen Anmeldungen:'
+      subject: "[%{app_name}][%{collection_title}] Ungültige Anmeldungen gefunden"
+    no_potential_matches_notification:
+      generation_finished:
+        html: Die Erstellung potenzieller Übereinstimmungen für %{collection_link}
+          ist abgeschlossen. Leider wurden keine potenziellen Übereinstimmungen gefunden.
+        text: Die Erstellung potenzieller Übereinstimmungen für "%{collection_title}"
+          (%{collection_url}) ist abgeschlossen. Leider wurden keine potenziellen
+          Übereinstimmungen gefunden.
+      please_try_again:
+        html: Bitte überarbeite die %{match_settings_link} deines Geschenkaustauschs
+          und versuche erneut, potenzielle Übereinstimmungen zu generieren.
+        match_settings: Einstellungen für Mindestanzahl benötigt für eine Übereinstimmung
+        text: Bitte überarbeite die Einstellungen für die Mindestanzahl an Übereinstimmungen
+          deines Geschenkaustauschs (%{match_settings_url}) und versuche erneut, potenzielle
+          Übereinstimmungen zu generieren.
+      subject: "[%{app_name}][%{collection_title}] Keine potenziellen Übereinstimmungen
+        gefunden"
+    potential_match_generation_notification:
+      finished_generating:
+        html: Wir haben die Erstellung möglicher Zuordnungen für deinen Geschenkaustausch
+          %{collection_link} abgeschlossen.
+        text: 'Wir haben die Erstellung möglicher Zuordnungen für deinen Geschenkaustausch
+          abgeschlossen: "%{collection_link}" (%{collection_url}).'
+      matches_available:
+        html: 'Die möglichen Treffer und Aufgaben kannst du hier einsehen: %{matching_page_link}.'
+        matching_page: Matching (Zuordnungs-) Seite
+        text: 'Die möglichen Treffer und Aufgaben kannst du auf der Matching (Zuordnungs-)
+          Seite einsehen: %{matching_page_url}.'
+      subject: "[%{app_name}][%{collection_title}] Erstellung von Zuordnungen abgeschlossen"
   help:
     preferences_locale:
       locale:
@@ -280,6 +353,13 @@ de:
       creation:
         attribution:
           anon: von Anonym
+          named:
+            html:
+              one: von %{creator_links}
+              other: von %{creator_links}
+            text:
+              one: von %{creator_links}
+              other: von %{creator_links}
         link_with_word_count: "%{creation_link} (%{word_count})"
         title_with_chapter_number: Kapitel %{position} von %{title}
         title_with_word_count: '"%{creation_title}" (%{word_count})'
@@ -307,6 +387,7 @@ de:
       greeting:
         formal:
           addressed_html: Hallo %{name},
+          unaddressed: Hallo,
         informal:
           addressed_html: Hallo %{name}!
         introductory: Hallo vom AO3!
@@ -315,6 +396,9 @@ de:
         app_short_name: AO3
         open_doors: Das "Open Doors"-Team
         parent_org: OTW (Organisation für Transformative Werke)
+  preferences:
+    index:
+      locale_help_title: Hilfe zur Spracheinstellung
   roles:
     anonymous_creator: Anonyme*r Schöpfer*in
     commenter_name:
@@ -354,6 +438,83 @@ de:
           gelöscht wurde, darfst du dein Werk nicht erneut veröffentlichen, ohne Maßnahmen
           zur Behebung des Verstoßes zu ergreifen. Weitere Informationen findest du
           in den Nutzungsbedingungen-FAQ: %{tos_faq_url}.'
+    admin_hidden_work_notification:
+      access:
+        one: Obwohl dein Werk verborgen ist, kannst du es immer noch über den oben
+          angegebenen Link aufrufen. Es wird jedoch weder in der Übersicht deiner
+          Werke aufgelistet, noch ist es für andere AO3-Nutzer*innen verfügbar.
+        other: Obwohl deine Werke verborgen sind, kannst du sie immer noch über den
+          oben angegebenen Link aufrufen. Sie werden jedoch weder in der Übersicht
+          deiner Werke aufgelistet, noch sind sie für andere AO3-Nutzer*innen verfügbar.
+      check_email:
+        one: Bitte überprüfe deine E-Mails, inklusive deines Spam-Ordners, da das
+          "Richtlinien und Missbrauch"-Komitee dich möglicherweise bereits kontaktiert
+          hat, um zu erklären, warum dein Werk verborgen wurde.
+        other: Bitte überprüfe deine E-Mails, inklusive deines Spam-Ordners, da das
+          "Richtlinien und Missbrauch"-Komitee dich möglicherweise bereits kontaktiert
+          hat, um zu erklären, warum deine Werke verborgen wurden.
+      contact_abuse: kontaktiere das "Richtlinien und Missbrauch"-Komitee
+      content_policy: Inhaltsrichtlinien
+      help:
+        html:
+          one: Falls du dir nicht sicher bist, warum dein Werk verborgen wurde und
+            du keine separate E-Mail mit einer Erklärung erhalten hast, dann %{contact_abuse_link}
+            bitte direkt.
+          other: Falls du dir nicht sicher bist, warum deine Werke verborgen wurden
+            und du keine separate E-Mail mit einer Erklärung erhalten hast, dann %{contact_abuse_link}
+            bitte direkt.
+        text:
+          one: 'Falls du dir nicht sicher bist, warum dein Werk verborgen wurde und
+            du keine separate E-Mail mit einer Erklärung erhalten hast, dann kontaktiere
+            das "Richtlinien und Missbrauch"-Komitee bitte direkt: %{contact_abuse_url}.'
+          other: 'Falls du dir nicht sicher bist, warum deine Werke verborgen wurden
+            und du keine separate E-Mail mit einer Erklärung erhalten hast, dann kontaktiere
+            das "Richtlinien und Missbrauch"-Komitee bitte direkt: %{contact_abuse_url}.'
+      hidden_multiple:
+        one: '%{count} deiner Werke wurde vom "Richtlinien und Missbrauch"-Komitee
+          verborgen:'
+        other: '%{count} deiner Werke wurden vom "Richtlinien und Missbrauch"-Komitee
+          verborgen:'
+      hidden_one:
+        html: Dein Werk %{title} wurde vom "Richtlinien und Missbrauch"-Komitee verborgen.
+        text: Dein Werk "%{title}" (%{work_url}) wurde vom "Richtlinien und Missbrauch"-Komitee
+          verborgen
+      subject:
+        one: '[%{app_name}] Dein Werk wurde vom "Richtlinien und Missbrauch"-Komitee
+          verborgen'
+        other: '[%{app_name}] Deine Werke wurden vom "Richtlinien und Missbrauch"-Komitee
+          verborgen'
+      tos: Nutzungsbedingungen des AO3
+      tos_faq: Häufig gestellten Fragen (FAQ) zu den Nutzungsbedingungen
+      tos_violation:
+        html:
+          one: Wenn dein Werk wegen eines Verstoßes gegen die %{tos_link} (inklusive
+            der %{content_policy_link}) verborgen wurde, musst du Maßnahmen ergreifen,
+            um den Verstoß zu beseitigen. Wenn du dein Werk nicht in Übereinstimmung
+            mit den Nutzungsbedingungen bringst, wird es möglicherweise aus dem AO3
+            gelöscht. Für mehr Informationen, beziehe dich bitte auf die %{tos_faq_link}.
+          other: Wenn deine Werke wegen eines Verstoßes gegen die %{tos_link} (inklusive
+            der %{content_policy_link}) des AO3 verborgen wurden, musst du Maßnahmen
+            ergreifen, um den Verstoß zu beseitigen. Wenn du deine Werke nicht in
+            Übereinstimmung mit den Nutzungsbedingungen bringst, werden sie möglicherweise
+            aus dem AO3 gelöscht. Für mehr Informationen, beziehe dich bitte auf die
+            %{tos_faq_link}.
+        text:
+          one: 'Wenn dein Werk aufgrund eines Verstoßes gegen die Nutzungsbedingungen
+            des AO3 (%{tos_url}), inklusive der Inhaltsrichtlinien (%{content_policy_url}),
+            verborgen wurde, musst du Maßnahmen ergreifen, um den Verstoß zu beseitigen.
+            Wenn du dein Werk nicht in Übereinstimmung mit den Nutzungsbedingungen
+            bringst, wird es möglicherweise aus dem AO3 gelöscht. Für mehr Informationen,
+            beziehe dich bitte auf die Häufig gestellten Fragen (FAQ) zu den Nutzungsbedingungen:
+            %{tos_faq_url}.'
+          other: 'Wenn deine Werke aufgrund eines Verstoßes gegen die Nutzungsbedingungen
+            des AO3 (%{tos_url}), inklusive der Inhaltsrichtlinien (%{content_policy_url}),
+            verborgen wurden, musst du Maßnahmen ergreifen, um den Verstoß zu beseitigen.
+            Wenn du deine Werke nicht in Übereinstimmung mit den Nutzungsbedingungen
+            bringst, werden sie möglicherweise aus dem AO3 gelöscht. Für mehr Informationen,
+            beziehe dich bitte auf die Häufig gestellten Fragen (FAQ) zu den Nutzungsbedingungen:
+            %{tos_faq_url}.'
+      work_info: '- "%{title}" (%{work_url})'
     anonymous_or_unrevealed_notification:
       anonymous_info: Anonyme Werke werden in Tag-Listen angezeigt, nicht jedoch auf
         deiner Werke-Seite. Im Werk selbst wird dein Benutzer*innenname mit "Anonymous"
@@ -413,6 +574,27 @@ de:
       unrevealed_info: Verborgene Werke werden nicht in Tag-Listen oder auf deiner
         Werke-Seite angezeigt. Jemand, der auf den Link zu deinem Werk klickt, erhält
         eine Nachricht, dass es zurzeit verborgen ist, und kann nicht darauf zugreifen.
+    archivist_added_to_collection_notification:
+      approved_collection_items_page: Seite für Approved Collection Items (Zugelassene
+        Sammlungsgegenstände)
+      archivist_notice: Weil die Sammlungsbetreuer*innen in ihrer Eigenschaft als
+        offizielle Open Doors (Offene Türen) Archivar*innen gehandelt haben, ist es
+        ihnen erlaubt, dein Werk zu dieser Sammlung hinzuzufügen, auch wenn du Sammlungseinladungen
+        deaktiviert hast. Archivar*innen fügen Werke nur zu einer Sammlung hinzu,
+        wenn es in einem importierten Archiv gehostet wird.
+      removal_instructions:
+        html: 'Wenn du dein Werk aus dieser Sammlung entfernen möchtest, verwende
+          diesen Link: %{approved_items_link}.'
+        text: 'Wenn du dein Werk aus dieser Sammlung entfernen möchtest, besuche bitte
+          deine Seite Approved Collection Items (Zugelassene Sammlungsgegenstände):
+          %{approved_items_url}.'
+      subject: "[%{app_name}][%{collection_title}] Ein*e Open Doors Archivar*in hat
+        dein Werk zu einer Sammlung hinzugefügt."
+      work_added:
+        html: Die Sammlungsbetreuer*innen von %{collection_link} haben dein Werk %{work_link}
+          zu ihrer Sammlung hinzugefügt!
+        text: Die Sammlungsbetreuer*innen von "%{collection_title}" (%{collection_url})
+          haben dein Werk "%{work_title}" (%{work_url}) zu ihrer Sammlung hinzugefügt!
     batch_subscription_notification:
       chapter_summary: Kapitelübersicht
       footer_note:
@@ -454,6 +636,9 @@ de:
               html:
                 one: "%{creators} hat ein neues Werk veröffentlicht:"
                 other: "%{creators} haben ein neues Werk veröffentlicht:"
+              text:
+                one: "%{creators} hat ein neues Werk veröffentlicht:"
+                other: "%{creators} haben ein neues Werk veröffentlicht:"
       subject:
         anon:
           chapter:
@@ -467,6 +652,11 @@ de:
                 von %{work_title} in der Serie %{series_title} %{more} veröffentlicht"
               one_entry: "[%{app_name}] Anonym hat Kapitel %{chapter_position} von
                 %{work_title} in der Serie %{series_title} veröffentlicht"
+            work:
+              multiple_entries: "[%{app_name}] Anonym hat %{work_title} in der Serie
+                %{series_title} %{more} veröffentlicht"
+              one_entry: "[%{app_name}] Anonym hat %{work_title} in der Serie %{series_title}
+                veröffentlicht"
         more:
           one: und %{count} Weiteres
           other: und %{count} Weitere
@@ -608,6 +798,182 @@ de:
       refer_faq: in unseren häufig gestellten Fragen (FAQ)
       reset_password: setze dein Passwort jetzt zurück
       subject: "[%{app_name}] Dein Nutzer*innen-Name wurde geändert"
+    claim_notification:
+      access:
+        contact_support: kontaktiere den AO3 Support
+        html: Je nach Archiv kann es sein, dass deine Werke nur für registrierte Nutzer
+          importiert wurden (um sie aus der Google-Suche herauszuhalten). Wenn dies
+          der Fall ist, sind die Werke nur für eingeloggte Benutzer zugänglich, außer,
+          du machst sie vollständig sichtbar. Wenn du Hilfe beim Freischalten, Auswildern
+          oder Löschen deiner Werke benötigst, %{contact_support_link}.
+        text: Je nach Archiv kann es sein, dass deine Werke nur für registrierte Nutzer
+          importiert wurden (um sie aus der Google-Suche herauszuhalten). Wenn dies
+          der Fall ist, sind die Werke nur für eingeloggte Benutzer zugänglich, außer,
+          du machst sie vollständig sichtbar. Wenn du Hilfe beim Freischalten, Auswildern
+          oder Löschen deiner Werke benötigst, wende dich bitte an AO3 Support unter
+          %{support_url}.
+      email_tips: Wenn du uns kontaktierst, füge bitte E-Mail-Adressen von @transformativeworks.org
+        zur Liste deiner sicheren Kontakte und prüfe deinen Spam-Ordner auf unsere
+        Antwort.
+      introduction:
+        ao3_name: Archive of Our Own – AO3 (Ein Eigenes Archiv)
+        html: Du bekommst diese E-Mail, weil du Werke in einem Fanwerk-Archiv hattest,
+          das von %{open_doors_name_link} in %{app_link} importiert wurde. Weil diese
+          E-Mail-Adresse mit einer im importierten Archiv registrierten Adresse verbunden
+          ist, wurden die zugehörigen Fanwerke (siehe unten) automatisch zu deinem
+          AO3-Konto hinzugefügt.
+        open_doors_name: Open Doors (Offene Türen)
+        text: 'Du bekommst diese E-Mail, weil du Werke in einem Fanwerke-Archiv hattest,
+          die von Open Doors (Offene Türen) (%{open_doors_url}) ins Archive of Our
+          Own – AO3 (Ein Eigenes Archiv): %{app_url} importiert wurden. Weil diese
+          E-Mail Adresse mit einer im importierten Archiv registrierten Adresse verbunden
+          ist, wurden die zugehörigen Fanwerke (siehe unten) automatisch zu deinem
+          AO3-Konto hinzugefügt.'
+      mistake:
+        contact_open_doors: kontaktiere Open Doors
+        html: Wenn wir einen Fehler gemacht haben und die Werke nicht dir gehören,
+          lösch sie bitte nicht! Bitte %{contact_open_doors_link} und wir beheben
+          den Fehler.
+        text: Wenn wir einen Fehler gemacht haben und das nicht deine Werke sind,
+          lösch sie bitte nicht! Bitte kontaktiere nur Open Doors (%{open_doors_url})
+          und wir werden den Fehler beheben.
+      more_info:
+        ao3_news: AO3-News
+        contact_support: kontaktiere den AO3 Support
+        faq_page: Seite für häufig gestellte Fragen (FAQ)
+        html: Du kannst Ankündigungen über die jüngsten Archivumzüge unter %{ao3_news_link}
+          lesen und zusätzliche Informationen auf der Offene Türen %{faq_page_link}
+          oder %{tutorial_page_link} finden. Für andere Fragen, die nicht in dieser
+          Mail, den FAQ oder den Anleitungen beantwortet werden, %{contact_support_link}.
+        text: Du kannst Ankündigungen über die jüngsten Archivumzüge unter AO3 News
+          (%{news_url}) lesen und zusätzliche Informationen auf der Open Doors Häufig
+          gestellte Fragen (FAQ) Seite (%{open_doors_faq_url}) oder Anleitungsseite
+          (%{open_doors_tutorial_url}). Für andere Fragen, die nicht in dieser Mail,
+          den FAQ oder den Anleitungen beantwortet werden, kontaktiere bitte den Support
+          unter %{support_url}.
+        tutorial_page: Tutorial-Seite
+      other_works:
+        contact_open_doors: kontaktiere Open Doors
+        html: Wenn du andere Werke im importierten Archiv unter einer E-Mail-Adresse
+          hattest, die du nicht mehr aufrufen kannst, bitte %{contact_open_doors_link}
+          mit allen Informationen, die zur Überprüfung deiner Identität beitragen
+          können.
+        text: Wenn du andere Werke im importierten Archiv unter einer E-Mail Adresse
+          hattest, die du nicht mehr aufrufen kannst, bitte kontaktiere Open Doors
+          mit allen Informationen, die zur Überprüfung deiner Identität beitragen
+          können.
+      questions:
+        contact_support: kontaktiere den AO3 Support
+        html: Für andere Anfragen, bitte %{contact_support_link}.
+        text: Bei weiteren Anfragen, kontaktiere bitte den AO3 Support unter %{support_url}.
+      redirects:
+        faq: häufig gestellte Fragen
+        html: Wenn du bereits eine Kopie dieser Werke hochgeladen und %{negation}
+          die Funktion "Importieren von URL" genutzt hast, werden zwei Kopien desselben
+          Werkes auf AO3 existieren. Da Werke in doppelter Ausführung im AO3 nicht
+          erlaubt sind, bitten wir dich, eine der Kopien zu löschen. Du kannst entscheiden,
+          welche du behältst, doch falls du die Kopie löschst, die von Offene Türen
+          importiert wurde, überlege dir bitte, die andere Kopie zu der Sammlung des
+          importierten Archivs hinzuzufügen. Falls du Fragen zum Löschen von Werken
+          oder Hinzufügen zu Sammlungen hast, schau in den %{faq_link} von AO3 nach.
+        negation: NICHT
+        text: 'Wenn du bereits eine Kopie dieser Werke hochgeladen und die Funktion
+          "Importieren von URL" NICHT genutzt hast, werden zwei Kopien desselben Werkes
+          auf AO3 existieren. Da Werke in doppelter Ausführung im AO3 nicht erlaubt
+          sind, bitten wir dich, eine der Kopien zu löschen. Du kannst entscheiden,
+          welche du behältst, doch falls du die Kopie löschst, die von Offene Türen
+          importiert wurde, überlege dir bitte, die andere Kopie zu der Sammlung des
+          importierten Archivs hinzuzufügen. Falls du Fragen zum Löschen von Werken
+          oder Hinzufügen zu Sammlungen hast, schau in den häufig gestellten Fragen
+          von AO3 nach: %{faq_url}.'
+      subject: "[%{app_name}] Werke hochgeladen"
+      work_info:
+        html: "%{work_link} (%{fandom})"
+        text:
+          no_fandom: '- "%{work_title}" (%{work_url})'
+          with_fandom: '- "%{work_title}" (%{work_url}) (%{fandom})'
+      works_by: Diese Werke wurden unter der E-Mail %{email} geschrieben
+    creatorship_notification_archivist:
+      explanation: In der Funktion als Archivar*in von Open Doors (Offene Türen) darf
+        er*sie dich ohne Anfrage hinzufügen, selbst wenn du die Option, als Mitschöpfer*in
+        geführt zu werden, deaktiviert hast.
+      html:
+        creation: "%{creation_link} von %{pseud_links}"
+        edit_chapter: das Kapitel bearbeiten
+        edit_series: die Serie bearbeiten
+        edit_work: das Werk bearbeiten
+        remove_chapter: Falls du versehentlich hinzugefügt wurdest oder nicht als
+          Schöpfer*in angezeigt werden möchtest, kannst du %{edit_chapter_link}, um
+          dich als Schöpfer*in zu entfernen.
+        remove_series: Falls du versehentlich hinzugefügt wurdest oder nicht als Schöpfer*in
+          angezeigt werden möchtest, kannst du %{edit_series_link}, um dich als Schöpfer*in
+          zu entfernen.
+        remove_work: Falls du versehentlich hinzugefügt wurdest oder nicht als Schöpfer*in
+          angezeigt werden möchtest, kannst du %{edit_work_link}, um dich als Schöpfer*in
+          zu entfernen.
+      intro_chapter: 'Der*Die Benutzer*in %{archivist} hat dein Pseudonym %{pseud}
+        als Mitschöpfer*in zu folgendem Kapitel hinzugefügt:'
+      intro_series: 'Der*Die Benutzer*in %{archivist} hat dein Pseudonym %{pseud}
+        als Mitschöpfer*in zur folgenden Serie hinzugefügt:'
+      intro_work: 'Der*Die Benutzer*in %{archivist} hat dein Pseudonym %{pseud} als
+        Mitschöpfer*in zu folgendem Werk hinzugefügt:'
+      subject: "[%{app_name}] Ein*e Archivar*in hat dich als Mitschöpfer*in hinzugefügt"
+      text:
+        creation: "%{title} (%{url}) von %{pseuds}"
+        remove_chapter: 'Falls du versehentlich hinzugefügt wurdest oder nicht als
+          Schöpfer*in angezeigt werden möchtest, kannst du das Kapitel bearbeiten,
+          um dich als Schöpfer*in zu entfernen: %{url}'
+        remove_series: 'Falls du versehentlich hinzugefügt wurdest oder nicht als
+          Schöpfer*in angezeigt werden möchtest, kannst du die Serie bearbeiten, um
+          dich als Schöpfer*in zu entfernen: %{url}'
+        remove_work: 'Falls du versehentlich hinzugefügt wurdest oder nicht als Schöpfer*in
+          angezeigt werden möchtest, kannst du das Werk bearbeiten, um dich als Schöpfer*in
+          zu entfernen: %{url}'
+    creatorship_notification:
+      explanation: Wenn du Mitschöpfer*in eines Werkes bist, kannst du zu neuen Kapiteln
+        hinzugefügt werden, unabhängig von deinen Einstellungen für Mitschöpfungen.
+        Wenn das Werk zu einer Serie hinzugefügt wird, wirst du zu dieser ebenfalls
+        hinzugefügt.
+      html:
+        creation: "%{creation_link} von %{pseud_links}"
+        edit_chapter: das Kapitel bearbeiten
+        edit_series: die Serie bearbeiten
+        remove_chapter: Wenn du versehentlich hinzugefügt wurdest oder nicht als Schöpfer*in
+          aufgeführt werden möchtest, kannst du %{edit_chapter_link}, um dich selbst
+          als Schöpfer*in zu entfernen.
+        remove_series: Wenn du versehentlich hinzugefügt wurdest oder nicht als Schöpfer*in
+          aufgeführt werden möchtest, kannst du %{edit_series_link}, um dich selbst
+          als Schöpfer*in zu entfernen.
+      intro_chapter: 'Benutzer*in %{adding_user} hat dein Pseudonym %{pseud} als Mitschöpfer*in
+        zu folgendem Kapitel hinzugefügt:'
+      intro_series: 'Benutzer*in %{adding_user} hat dein Pseudonym %{pseud} als Mitschöpfer*in
+        zu folgender Serie hinzugefügt:'
+      subject: "[%{app_name}] Du wurdest als Mitschöpfer*in hinzugefügt"
+      text:
+        creation: "%{title} (%{url}) von %{pseuds}"
+        remove_chapter: 'Wenn du versehentlich hinzugefügt wurdest oder nicht als
+          Schöpfer*in aufgeführt werden möchtest, kannst du das Kapitel bearbeiten,
+          um Dich selbst als Schöpfer*in zu entfernen: %{url}'
+        remove_series: 'Wenn du versehentlich hinzugefügt wurdest oder nicht als Schöpfer*in
+          aufgeführt werden möchtest, kannst du die Serie bearbeiten, um dich selbst
+          als Schöpfer*in zu entfernen: %{url}'
+    creatorship_request:
+      html:
+        creation: "%{creation_link} von %{pseud_links}"
+        instructions: Du kannst diese Anfrage auf deiner "%{page_name}"-Seite annehmen
+          oder ablehnen.
+        page_name: Co-Creator Requests (Mitschöpfer*innen-Anfragen)
+      intro_chapter: 'dein Pseud %{pseud} wurde von %{inviting_user} eingeladen, als
+        Mitschöpfer*in des folgenden Kapitels aufgeführt zu werden:'
+      intro_series: 'Dein Pseud %{pseud} wurde von %{inviting_user} eingeladen, als
+        Mitschöpfer*in der folgenden Serie aufgeführt zu werden:'
+      intro_work: 'Dein Pseud %{pseud} wurde von %{inviting_user} eingeladen, als
+        Mitschöpfer*in des folgenden Werkes aufgeführt zu werden:'
+      subject: "[%{app_name}] Du bist angefragt worden, ein*e Mitschöpfer*in zu werden"
+      text:
+        creation: "%{title} (%{url}) von %{pseuds}"
+        instructions: 'Du kannst diese Anfrage auf deiner "Co-Creator Requests"- (Mitschöpfer*innen-Anfragen)
+          Seite annehmen oder ablehnen: %{url}'
     delete_work_notification:
       attachment: Anbei ist eine Kopie Deines Werkes, als Referenz für Dich.
       deleted_other:
@@ -621,6 +987,20 @@ de:
         text: Falls Du Fragen hast, bitte %{support} (%{url}).
       subject: "[%{app_name}] Dein Werk wurde gelöscht"
       support: kontaktiere bitte den Support
+    invited_to_collection_notification:
+      approve:
+        collection_items_page: Collection Items (Sammlungs-Details) Seite
+        html: Um diese Anfrage zu genehmigen oder abzulehnen, gehe bitte zu deiner
+          %{collection_items_page_link}.
+        text: 'Um diese Anfrage zu genehmigen oder abzulehnen, gehe bitte zu deiner
+          Seite Collection Items (Sammlungs-Details): %{collection_items_page_url}.'
+      subject: "[%{app_name}][%{collection_title}] Anfrage ein Werk in eine Sammlung
+        aufzunehmen"
+      would_like_to_include:
+        html: Die Betreuenden der Sammlung %{collection_link} möchten dein Werk %{work_link}
+          in ihre Sammlung aufnehmen!
+        text: Die Betreuenden der Sammlung "%{collection_title}" (%{collection_url})
+          möchten dein Werk "%{work_title}" (%{work_url}) in ihre Sammlung aufnehmen!
     prompter_notification:
       a_response_to_your_prompt:
         collection:
@@ -641,6 +1021,21 @@ de:
         collection: "[%{app_name}][%{collection_title}] Ein Geschenk-Fanwerk für Dich
           in %{collection_title}"
         no_collection: "[%{app_name}] Ein Geschenk-Fanwerk für Dich"
+    related_work_notification:
+      anonymous: einem/einer anonymen Schöpfer*in
+      approve:
+        html: Bestätige die Verknüpfung und füge deinem Werk einen Link zu diesem
+          Werk hinzu.
+        text: 'Bestätige die Verknüpfung und füge deinem Werk einen Link zu diesem
+          Werk hinzu: %{related_work_url}'
+      can_come_back: "(Du kannst zu dieser Seite zurückkehren, falls du es dir anders
+        überlegst.)"
+      subject: "[%{app_name}] Benachrichtigung bezüglich einem verwandten Werk"
+      work_listed:
+        html: Dein Werk %{work_link} wurde als Inspiration für %{related_work_link}
+          von %{work_creators} angegeben.
+        text: Dein Werk "%{work_title}" (%{work_url}) wurde als Inspiration für "%{related_work_title}"
+          (%{related_work_url}) von %{work_creators} angegeben.
   users:
     mailer:
       confirmation_instructions:
@@ -697,6 +1092,7 @@ de:
         change_your_password: dein Passwort ändern
         choose_new_password_imperative: benutze bitte diesen Link, um ein neues Passwort
           festzulegen
+        choose_new_password_modal: diesen Link benutzen, um ein neues Passwort festzulegen
         contact_policy_abuse: kontaktiere bitte Richtlinien und Missbrauch
         contact_policy_abuse_instructions:
           html: Falls du aus anderen Gründen den Verdacht hast, dass eine andere Person

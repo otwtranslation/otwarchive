@@ -1,2 +1,1126 @@
 ---
-ru: {}
+ru:
+  activerecord:
+    attributes:
+      work:
+        chapter_total_display: Главы
+        summary: Содержание
+    models:
+      archive_warning:
+        few: Предупреждения
+        many: Предупреждения
+        one: Предупреждение
+      category:
+        few: Категории
+        many: Категории
+        one: Категория
+      chapter:
+        few: Главы
+        many: Главы
+        one: Глава
+      character:
+        few: Персонажи
+        many: Персонажи
+        one: Персонаж
+      fandom:
+        few: Фандомы
+        many: Фандомы
+        one: Фандом
+      freeform:
+        few: Дополнительные теги
+        many: Дополнительные теги
+        one: Дополнительный тег
+      rating:
+        few: Рейтинги
+        many: Рейтинги
+        one: Рейтинг
+      relationship:
+        few: Отношения
+        many: Отношения
+        one: Отношения
+      series:
+        few: Циклы
+        many: Циклы
+        one: Цикл
+  comment_mailer:
+    comment_notification_footer:
+      comment_thread:
+        html: Перейти к ветке под комментарием
+        text: 'Перейти к ветке под этим комментарием: %{url}'
+      last_edited: 'Последние изменения: %{datetime}'
+      parent_thread:
+        html: Перейти к ветке, которой принадлежит этот комментарий
+        text: 'Перейти к ветке, которой принадлежит этот комментарий: %{url}'
+      posted: 'Опубликован: %{datetime}'
+      read_all_comments:
+        chapter:
+          html: Прочитать все комментарии к главе %{position} работы %{title}
+          text: 'Прочитать все комментарии к главе %{position} работы "%{title}":
+            %{url}'
+        other:
+          html: Прочитать все комментарии к %{title}
+          text: 'Прочитать все комментарии к "%{title}": %{url}'
+        tag:
+          html: Прочитать все комментарии к тегу %{tag}
+          text: 'Прочитать все комментарии к тегу %{tag}: %{url}'
+      reply:
+        html: Ответить на комментарий
+        text: 'Ответить на комментарий: %{url}'
+      review:
+        html: Посмотреть комментарии к %{title}
+        text: 'Посмотреть комментарии к "%{title}": %{url}'
+      unreviewed:
+        admin_post: Комментарии к этому новостному посту подвергаются модерации и
+          не появятся, пока не будут одобрены.
+        work: Комментарии к этой работе подвергаются модерации и не появятся без одобрения
+          автора.
+        work_owner: Комментарии к этой работе подвергаются модерации и не появятся
+          без вашего одобрения.
+    comment_notification:
+      chapter:
+        titled: 'Глава %{position}: %{title}'
+        untitled: Глава %{position}
+      content:
+        chapter:
+          html: "%{pseud_link} оставил(а) следующий комментарий к главе %{chapter_link}
+            работы %{work_link}:"
+          titled_text: "%{pseud} оставил(а) комментарий к главе %{chapter_position}:
+            %{chapter_title} работы %{work} (%{chapter_url}):"
+          untitled_text: "%{pseud} оставил(а) комментарий к главе %{chapter_position}
+            работы %{work} (%{chapter_url}):"
+        other:
+          html: "%{pseud_link} оставил(а) следующий комментарий к %{commentable_link}:"
+          text: "%{pseud} оставил(а) комментарий к работе %{title} (%{commentable_url}):"
+        tag:
+          html: "%{pseud_link} оставил(а) следующий комментарий к тегу %{tag_link}:"
+          text: "%{pseud} оставил(а) комментарий к тегу %{tag} (%{tag_url}):"
+      subject:
+        chapter: "[%{app_name}] Комментарий к главе %{position} работы %{title}"
+        other: "[%{app_name}] Комментарий к %{title}"
+        tag: "[%{app_name}] Комментарий к тегу %{name}"
+    comment_reply_notification:
+      chapter:
+        titled: 'Глава %{position}: %{title}'
+        untitled: Глава %{position}
+      commenter_responded:
+        html: "%{commenter_link} ответил(а):"
+        text: "%{commenter} ответил(а):"
+      content:
+        chapter:
+          html: "%{pseud_link} ответил(а) на ваш комментарий %{chapter_link} к %{work_link}:"
+          titled_text: "%{pseud} ответил(а) на ваш комментарий к главе %{chapter_position}:
+            %{chapter_title} работы %{work} (%{chapter_url}):"
+          untitled_text: "%{pseud} ответил(а) на ваш комментарий к главе %{chapter_position}
+            работы %{work} (%{chapter_url}):"
+        other:
+          html: "%{pseud_link} ответил(а) на ваш комментарий к %{commentable_link}:"
+          text: "%{pseud} ответил(а) на ваш комментарий к %{title} (%{commentable_url}):"
+        tag:
+          html: "%{pseud_link} ответил(а) на ваш комментарий к тегу %{tag_link}:"
+          text: "%{pseud} ответил(а) на ваш комментарий к тегу %{tag} (%{tag_url}):"
+      subject:
+        chapter: "[%{app_name}] Ответ на ваш комментарий к главе %{position} работы
+          %{title}"
+        other: "[%{app_name}] Ответ на ваш комментарий к %{title}"
+        tag: "[%{app_name}] Ответ на ваш комментарий к тегу %{name}"
+      you_wrote: 'Вы написали:'
+    comment_reply_sent_notification:
+      chapter:
+        titled: 'Глава %{position}: %{title}'
+        untitled: Глава %{position}
+      commenter_wrote:
+        html: "%{commenter_link} написал(а):"
+        text: "%{commenter} написал(а):"
+      content:
+        chapter:
+          html: 'Вы ответили на комментарий к главе %{chapter_link} работы %{work_link}:'
+          titled_text: 'Вы ответили на комментарий к главе %{chapter_position}: %{chapter_title}
+            работы %{work} (%{chapter_url}):'
+          untitled_text: 'Вы ответили на комментарий к главе %{chapter_position} работы
+            %{work} (%{chapter_url}):'
+        other:
+          html: 'Вы ответили на комментарий к %{commentable_link}:'
+          text: 'Вы ответили на комментарий к %{title} (%{commentable_url}):'
+        tag:
+          html: 'Вы ответили на комментарий к тегу %{tag_link}:'
+          text: 'Вы ответили на комментарий к тегу %{tag} (%{tag_url}):'
+      subject:
+        chapter: "[%{app_name}] Ваш ответ на комментарий к главе %{position} работы
+          %{title}"
+        other: "[%{app_name}] Ваш ответ на комментарий к %{title}"
+        tag: "[%{app_name}] Ваш ответ на комментарий к тегу %{name}"
+      you_responded: 'Вы ответили:'
+    comment_sent_notification:
+      chapter:
+        titled: 'Глава %{position}: %{title}'
+        untitled: Глава %{position}
+      content:
+        chapter:
+          html: 'Вы оставили следующий комментарий к главе %{chapter_link} работы
+            %{work_link}:'
+          titled_text: 'Вы оставили следующий комментарий к главе %{chapter_position}:
+            %{chapter_title} работы %{work} (%{chapter_url}):'
+          untitled_text: 'Вы оставили следующий комментарий к главе %{chapter_position}
+            работы %{work} (%{chapter_url}):'
+        other:
+          html: 'Вы оставили следующий комментарий к: %{commentable_link}:'
+          text: 'Вы оставили следующий комментарий к %{title} (%{commentable_url}):'
+        tag:
+          html: 'Вы оставили следующий комментарий к тегу %{tag_link}:'
+          text: 'Вы оставили следующий комментарий к тегу %{tag} (%{tag_url}):'
+      subject:
+        chapter: "[%{app_name}] Ваш комментарий к главе %{position} работы %{title}"
+        other: "[%{app_name}] Ваш комментарий к %{title}"
+        tag: "[%{app_name}] Ваш комментарий к тегу %{name}"
+    edited_comment_notification:
+      chapter:
+        titled: 'Глава %{position}: %{title}'
+        untitled: Глава %{position}
+      content:
+        chapter:
+          html: "%{pseud_link} отредактировал(а) комментарий к главе%{chapter_link}
+            работы %{work_link}:"
+          titled_text: "%{pseud} отредактировал(а) комментарий к главе %{chapter_position}:
+            %{chapter_title} работы %{work} (%{chapter_url}):"
+          untitled_text: "%{pseud} отредактировал(а) комментарий к главе %{chapter_position}
+            работы %{work} (%{chapter_url}):"
+        other:
+          html: "%{pseud_link} отредактировал(а) комментарий к %{commentable_link}:"
+          text: "%{pseud} отредактировал(а) комментарий к %{title} (%{commentable_url}):"
+        tag:
+          html: "%{pseud_link} отредактировал(а) комментарий к тегу %{tag_link}:"
+          text: "%{pseud} отредактировал(а) комментарий к тегу %{tag} (%{tag_url}):"
+      subject:
+        chapter: "[%{app_name}] Отредактирован комментарий к главе %{position} работы
+          %{title}"
+        other: "[%{app_name}] Отредактирован комментарий к %{title}"
+        tag: "[%{app_name}] Отредактирован комментарий к тегу %{name}"
+    edited_comment_reply_notification:
+      chapter:
+        titled: 'Глава %{position}: %{title}'
+        untitled: Глава %{position}
+      commenter_edited_response:
+        html: "%{commenter_link} отредактированный ответ:"
+        text: "%{commenter} отредактированный ответ:"
+      content:
+        chapter:
+          html: "%{pseud_link} отредактировал(а) ответ на ваш комментарий к главе
+            %{chapter_link} работы %{work_link}:"
+          titled_text: "%{pseud} отредактировал(а) ответ на ваш комментарий к главе
+            %{chapter_position}: %{chapter_title} работы %{work} (%{chapter_url}):"
+          untitled_text: "%{pseud} отредактировал(а) ответ на ваш комментарий к главе
+            %{chapter_position} работы %{work} (%{chapter_url}):"
+        other:
+          html: "%{pseud_link} отредактировал(а) ответ на ваш комментарий к %{commentable_link}:"
+          text: "%{pseud} отредактировал(а) ответ на ваш комментарий к %{title} (%{commentable_url}):"
+        tag:
+          html: "%{pseud_link} отредактировал(а) ответ на ваш комментарий к %{tag_link}:"
+          text: "%{pseud} отредактировал(а) ответ на ваш комментарий к тегу %{tag}
+            (%{tag_url}):"
+      subject:
+        chapter: "[%{app_name}] Отредактирован ответ на ваш комментарий к главе %{position}
+          работы %{title}"
+        other: "[%{app_name}] Отредактирован ответ на ваш комментарий к %{title}"
+        tag: "[%{app_name}] Отредактирован ответ на ваш комментарий к тегу %{name}"
+      you_wrote: 'Вы написали:'
+  gift_exchange_mailer:
+    assignment_default_notification:
+      assign_pinch_hitter:
+        collection_assignments_page: странице заданий коллекции
+        html: Вы можете назначить замену на %{collection_assignments_page_link}.
+        text: 'Вы можете назначить замену на странице заданий коллекции: %{collection_assignments_page_url}.'
+      defaulted_on_assignment:
+        html: "%{offer_byline} не исполнил(а) своё задание для %{request_byline} в
+          вашем обмене подарками %{collection_link}."
+        text: '%{offer_byline} не исполнил(а) своё задание для %{request_byline} в
+          вашем обмене подарками "%{collection_title}" (%{collection_url}).'
+      subject: "[%{app_name}][%{collection_title}] По умолчанию назначается %{offer_byline}"
+    assignments_sent_notification:
+      all_sent_out:
+        html: Были отправлены все задания для вашего обмена подарками %{collection_link}.
+        text: Были отправлены все задания для вашего обмена подарками "%{collection_title}"
+          (%{collection_url})
+      subject: "[%{app_name}][%{collection_title}] Задания отправлены"
+    invalid_signup_notification:
+      found_invalid:
+        html: Мы нашли недействительные заявки в вашем обмене подарками %{collection_link}.
+          Подбор исполнителей и получателей невозможен, пока не будут решены проблемы
+          с заявками.
+        text: Мы нашли недействительные заявки в вашем обмене подарками "%{collection_title}"
+          (%{collection_url}). Подбор исполнителей и получателей невозможен, пока
+          не будут решены проблемы с заявками.
+      see_details:
+        challenge_matching_help: помощью по подбору
+        html: Недействительные заявки могут быть дубликатами или не соответствовать
+          требованиям челленджа, установленным вами. К сожалению, автоматически разобраться
+          с ними невозможно, так что вам нужно удалить или отредактировать их вручную.
+          Чтобы узнать больше, обратитесь за %{challenge_matching_help_link}.
+        text: 'Недействительные заявки могут быть дубликатами или не соответствовать
+          требованиям челленджа, установленным вами. К сожалению, автоматически разобраться
+          с ними невозможно, так что вам нужно удалить или отредактировать их вручную.
+          Чтобы узнать больше, обратитесь за помощью по подбору: %{challenge_matching_help_url}.'
+      signup: 'Заявка #%{signup_id}'
+      signups_here: 'Вот недействительные заявки:'
+      subject: "[%{app_name}][%{collection_title}] Найдены недействительные заявки"
+    no_potential_matches_notification:
+      generation_finished:
+        html: Генерация потенциальных совпадений для %{collection_link} завершена.
+          К сожалению, потенциальных совпадений не найдено.
+        text: Генерация потенциальных совпадений для "%{collection_title}" (%{collection_url})
+          завершена. К сожалению, потенциальных совпадений не найдено.
+      please_try_again:
+        html: Пожалуйста, обновите %{match_settings_link} для вашего обмена подарками
+          и попробуйте снова сформировать список пар.
+        match_settings: настройки Минимального Количества Совпадений
+        text: Пожалуйста, обновите настройки Минимального Количества Совпадений (%{match_settings_url})
+          в вашем обмене подарками и попробуйте снова сформировать список пар.
+      subject: "[%{app_name}][%{collection_title}] Потенциальные совпадения не найдены"
+    potential_match_generation_notification:
+      finished_generating:
+        html: Мы завершили генерацию потенциальных заданий для вашего обмена подарками
+          %{collection_link}.
+        text: Мы завершили генерацию потенциальных заданий для вашего обмена подарками
+          "%{collection_title}" (%{collection_url}).
+      matches_available:
+        html: Потенциальные совпадения и установленные задания доступны на %{matching_page_link}.
+        matching_page: страница Matching (совпадений)
+        text: 'Потенциальные совпадения и установленные задания доступны на странице
+          Matching (совпадений): %{matching_page_url}.'
+      subject: "[%{app_name}][%{collection_title}] Генерация потенциальных заданий
+        завершена"
+  help:
+    preferences_locale:
+      locale:
+        description: Эта настройка позволяет выбрать язык, на котором вы хотите получать
+          электронные письма от AO3. В настоящее время наши волонтеры занимаются обновлением
+          и переводом шаблонов этих писем. Работа над этим ещё продолжается, поэтому
+          на данный момент не все письма доступны на языках, отличных от английского.
+          Если шаблон конкретного письма еще не переведен на ваш язык, оно будет отправлено
+          на английском.
+        header: Установить предпочтительный язык
+      page_heading: Настройки языка
+  kudo_mailer:
+    batch_kudo_notification:
+      guest:
+        few: "%{count} гостей"
+        many: "%{count} гостей"
+        one: "%{count} гость"
+      left_kudos:
+        html:
+          few: "%{givers_list} дарят вам кудос за %{commentable_link}."
+          many: "%{givers_list} дарят вам кудос за %{commentable_link}."
+          one: "%{givers_list} дарит вам кудос за %{commentable_link}."
+        text:
+          few: '%{givers_list} дарят вам кудос за "%{commentable_title}" (%{commentable_url}).'
+          many: '%{givers_list} дарят вам кудос за "%{commentable_title}" (%{commentable_url}).'
+          one: '%{givers_list} дарит вам кудос за "%{commentable_title}" (%{commentable_url}).'
+      single_guest:
+        giver: Один гость
+        html: "%{giver} дарит вам кудос за %{commentable_link}."
+        text: Один гость подарил вам кудос за "%{commentable_title}" (%{commentable_url}).
+      subject: "[%{app_name}] Вы получили кудос!"
+  mailer:
+    collections:
+      why_collection_email:
+        html: Вы получили это письмо, поскольку ваша электронная почта была привязана
+          к коллекции %{collection_link}.
+        text: Вы получили это письмо, поскольку ваша электронная почта была привязана
+          к коллекции "%{collection_title}" (%{collection_url}).
+      why_maintainer:
+        html: Вы получили это письмо, поскольку вы являетесь владельцем или модератором
+          коллекции %{collection_link}.
+        text: Вы получили это письмо, поскольку вы являетесь владельцем или модератором
+          коллекции "%{collection_title}" (%{collection_url}).
+    general:
+      closing:
+        formal: С уважением,
+        informal: С наилучшими пожеланиями,
+      creation:
+        attribution:
+          anon: от анонимного автора
+          named:
+            html:
+              one: от %{creator_links}
+              other: от %{creator_links}
+            text:
+              one: от %{creator_links}
+              other: от %{creator_links}
+        link_with_word_count: "%{creation_link} (%{word_count})"
+        title_with_chapter_number: Глава %{position} работы «%{title}»
+        title_with_word_count: '"%{creation_title}" (%{word_count})'
+        word_count:
+          few: "%{count} слова"
+          many: "%{count} слов"
+          one: "%{count} слово"
+      footer:
+        about:
+          html: AO3 – это архив, созданный и существующий благодаря фанатам, и он
+            полагается на %{your_donations_link}.
+          text: 'AO3 – это архив, созданный и существующий благодаря фанатам, и он
+            полагается на ваши пожертвования: %{your_donations_url}.'
+          your_donations: ваши пожертвования
+        sent_at: Отправлено в %{sent_at}.
+        why_policy_abuse:
+          contact_policy_abuse: напишите в Комитет Политики и Нарушений
+          html: Если вы не понимаете, почему вы получили это письмо, пожалуйста, %{contact_policy_abuse_link}.
+          text: Если вы не понимаете, почему вы получили это письмо, пожалуйста, обратитесь
+            в комитет Политики и Нарушений – %{contact_policy_abuse_link}.
+        why_support:
+          contact_support: обратитесь в Поддержку
+          html: Если вы не понимаете, почему вы получили это письмо, пожалуйста, %{contact_support_link}.
+          text: Если вы получили это сообщение по ошибке, пожалуйста, обратитесь в
+            Поддержку – %{contact_support_url}.
+      greeting:
+        formal:
+          addressed_html: Здравствуйте, %{name},
+          unaddressed: Здравствуйте,
+        informal:
+          addressed_html: Привет, %{name}!
+        introductory: Привет от AO3!
+      metadata_label_indicator: ":"
+      signature:
+        app_short_name: АО3
+        open_doors: Команда Open Doors (Открытые двери)
+        parent_org: OTW (Организация Трансформационных Работ)
+  preferences:
+    index:
+      locale_help_title: Справка по языковым настройкам
+  roles:
+    anonymous_creator: Анонимный Автор
+    commenter_name:
+      html: "%{name} %{role_with_parens}"
+      text: "%{name} %{role_with_parens}"
+    guest_with_parens: "(Гость)"
+    official_with_parens: "(Официальный аккаунт)"
+    registered_with_parens: "(Зарегистрированный пользователь)"
+  user_mailer:
+    admin_deleted_work_notification:
+      check_email:
+        html: Если вы не знаете, почему ваша работа была удалена, и не получали отдельного
+          письма с объяснением причин, проверьте свою электронную почту (в том числе
+          папку со спамом) или %{contact_abuse_link} напрямую.
+        text: 'Если вы не знаете, почему ваша работа была удалена, и не получали отдельного
+          письма с объяснением причин, проверьте свою электронную почту (в том числе
+          папку со спамом) или обратитесь напрямую в Комитет политики и нарушений:
+          %{contact_abuse_url}.'
+      contact_abuse: свяжитесь с Комитетом политики и нарушений
+      content_policy: Политику в отношении контента
+      deleted:
+        html: Ваша работа %{title} была удалена администратором %{app_name}. К этому
+          письму приложена копия вашей работы.
+        text: Ваша работа "%{title}" была удалена администратором %{app_name}. Копия
+          вашей работы прилагается к этому письму.
+      may_not_repost: вы не сможете повторно выложить работу, не устранив нарушения
+      subject: "[%{app_name}] Ваша работа была удалена администратором"
+      tos: Пользовательского соглашения %{app_name}
+      tos_faq: Часто задаваемыми вопросами о Пользовательском соглашении
+      tos_violation:
+        html: Если ваша публикация была удалена из-за нарушения %{tos_link} (включая
+          %{content_policy_link}), %{may_not_repost_bold}. Для получения дополнительной
+          информации ознакомьтесь с %{tos_faq_link}.
+        text: 'Если ваша работа была удалена из-за нарушения Пользовательского соглашения
+          %{app_name} (%{tos_url}), в том числе Политики в отношении контента (%{content_policy_url}),
+          вы не можете повторно опубликовать ее, не устранив нарушение. Для получения
+          дополнительной информации ознакомьтесь с разделом "Часто задаваемые вопросы
+          о Пользовательском соглашении": %{tos_faq_url}.'
+    admin_hidden_work_notification:
+      access:
+        one: Пока ваша работа скрыта, вы по-прежнему имеете к ней доступ по указанной
+          выше ссылке, однако она не будет доступна другим пользователям и не будет
+          отображаться на странице ваших работ.
+        other: Пока ваши работы скрыты, вы по-прежнему имеете к ним доступ по указанным
+          выше ссылкам, однако они не будут доступны другим пользователям и не будут
+          отображаться на странице ваших работ.
+      check_email:
+        one: Пожалуйста, проверьте свою электронную почту, в том числе папку "Спам",
+          так как комитет Политики и Нарушений, возможно, ранее связывался с вами,
+          чтобы объяснить, почему ваша работа была скрыта.
+        other: Пожалуйста, проверьте свою электронную почту, в том числе папку "Спам",
+          так как комитет Политики и Нарушений, возможно, ранее связывался с вами,
+          чтобы объяснить, почему ваши работы были скрыты.
+      contact_abuse: обратитесь в комитет Политики и Нарушений
+      content_policy: Политику в отношении контента
+      help:
+        html:
+          one: Если вы не знаете, почему ваша работа была скрыта, и вы не получили
+            отдельного письма с объяснением причин, пожалуйста, %{contact_abuse_link}
+            напрямую.
+          other: Если вы не знаете, почему ваши работы были скрыты, и вы не получили
+            отдельного письма с объяснением причин, пожалуйста, %{contact_abuse_link}
+            напрямую.
+        text:
+          one: 'Если вы не знаете, почему ваша работа была скрыта, и вы не получили
+            отдельного письма с объяснением причин, пожалуйста, свяжитесь с комитетом
+            Политики и Нарушений напрямую: %{contact_abuse_url}.'
+          other: 'Если вы не знаете, почему ваши работы были скрыты, и вы не получили
+            отдельного письма с объяснением причин, пожалуйста, свяжитесь с комитетом
+            Политики и Нарушений напрямую: %{contact_abuse_url}.'
+      hidden_multiple:
+        few: 'Комитетом Политики и Нарушений были скрыты %{count} ваши работы:'
+        many: 'Комитетом Политики и Нарушений было скрыто %{count} ваших работ:'
+        one: 'Комитетом Политики и Нарушений была скрыта %{count} ваша работа:'
+      hidden_one:
+        html: Ваша работа %{title} была скрыта комитетом Политики и Нарушений.
+        text: Ваша работа "%{title}" (%{work_url}) была скрыта комитетом Политики
+          и Нарушений.
+      subject:
+        few: "[%{app_name}] Ваши работы были скрыты комитетом Политики и Нарушений"
+        many: "[%{app_name}] Ваши работы были скрыты комитетом Политики и Нарушений"
+        one: "[%{app_name}] Ваша работа была скрыта комитетом Политики и Нарушений"
+      tos: Пользовательского соглашения AO3
+      tos_faq: FAQ Пользовательского Соглашения
+      tos_violation:
+        html:
+          one: Если ваша работа была скрыта из-за нарушения %{tos_link} (включая %{content_policy_link}),
+            вам необходимо принять меры для устранения этого нарушения. Неприведение
+            вашей работы в соответствие с Пользовательским соглашением может привести
+            к её удалению с AO3. Для получения дополнительной информации ознакомьтесь
+            с %{tos_faq_link}.
+          other: Если ваши работы были скрыты из-за нарушения %{tos_link} (включая
+            %{content_policy_link}), вам необходимо принять меры для устранения этих
+            нарушений. Неприведение ваших работ в соответствие с Пользовательским
+            соглашением может привести к их удалению с AO3. Для получения дополнительной
+            информации ознакомьтесь с %{tos_faq_link}.
+        text:
+          one: 'Если ваша работа была скрыта из-за нарушения Пользовательского соглашения
+            AO3 (%{tos_url}), включая Политику в отношении контента (%{content_policy_url}),
+            вам необходимо принять меры для устранения нарушения. Неприведение вашей
+            работы в соответствие с Пользовательским соглашением может привести к
+            удалению вашей работы с AO3. Для получения дополнительной информации,
+            пожалуйста, ознакомьтесь с FAQ Пользовательского Соглашения: %{tos_faq_url}.'
+          other: 'Если ваши работы были скрыты из-за нарушения Пользовательского соглашения
+            AO3 (%{tos_url}), включая Политику в отношении контента (%{content_policy_url}),
+            вам необходимо принять меры для устранения нарушений. Неприведение ваших
+            работ в соответствие с Пользовательским соглашением может привести к удалению
+            ваших работ с AO3. Для получения дополнительной информации, пожалуйста,
+            ознакомьтесь с FAQ Пользовательского Соглашения: %{tos_faq_url}.'
+      work_info: '- "%{title}" (%{work_url})'
+    anonymous_or_unrevealed_notification:
+      anonymous_info: Анонимные работы можно найти по тегам, но они не отображаются
+        в списке ваших работ. В самой работе ваше имя пользователя будет заменено
+        на "Anonymous" (Анонимный автор).
+      anonymous_unrevealed_info: В будущем кураторы коллекции могут открыть вашу работу,
+        но оставить ее анонимной. Ваши подписчики не будут об этом уведомлены. Вашу
+        работу можно будет найти по тегам, но она не будет отображаться в списке ваших
+        работ. В самой работе ваше имя пользователя будет заменено на "Anonymous"
+        (Анонимный автор).
+      changed_status:
+        anonymous_unrevealed:
+          html: Кураторы коллекции %{collection_link} изменили статус вашей работы
+            %{work_link} на анонимный и скрытый.
+          text: Кураторы коллекции "%{collection_title}" (%{collection_url}) изменили
+            статус вашей работы "%{work_title}" (%{work_url}) на анонимный и скрытый.
+        anonymous:
+          html: Кураторы коллекции %{collection_link} изменили статус вашей работы
+            %{work_link} на анонимный.
+          text: Кураторы коллекции "%{collection_title}" (%{collection_url}) изменили
+            статус вашей работы "%{work_title}" (%{work_url}) на анонимный.
+        unrevealed:
+          html: Кураторы колекции %{collection_link} изменили статус вашей работы
+            %{work_link} на скрытый.
+          text: Кураторы коллекции "%{collection_title}" (%{collection_url}) изменили
+            статус вашей работы "%{work_title}" (%{work_url}) на скрытый.
+      collection_items_link_text: страницу Approved Collection Items (Утвержденные
+        Работы в Коллекциях)
+      do_not_want:
+        anonymous_unrevealed:
+          html: Если вы не хотите, чтобы ваша работа оставалась анонимной и скрытой,
+            пожалуйста, перейдите на %{collection_items_link}, чтобы удалить ее из
+            этой коллекции.
+          text: 'Если вы не хотите, чтобы ваша работа оставалась анонимной и скрытой,
+            пожалуйста, перейдите на страницу Approved Collection Items (Утвержденные
+            Работы в Коллекциях),чтобы удалить ее из этой коллекции: %{collection_items_url}'
+        anonymous:
+          html: Если вы не хотите, чтобы ваша работа была анонимной, пожалуйста, перейдите
+            на %{collection_items_link}, чтобы удалить ее из этой коллекции.
+          text: 'Если вы не хотите, чтобы ваша работа оставалась анонимной, пожалуйста,
+            перейдите на страницу Approved Collection Items (Утвержденные Работы в
+            Коллекциях), чтобы удалить ее из этой коллекции: %{collection_items_url}'
+        unrevealed:
+          html: Если вы не хотите, чтобы ваша работа оставалась скрытой, пожалуйста,
+            перейдите на %{collection_items_link}, чтобы удалить ее из этой коллекции.
+          text: 'Если вы не хотите, чтобы ваша работа оставалась скрытой, пожалуйста,
+            перейдите на страницу Approved Collection Items (Утвержденные Работы в
+            Коллекциях), чтобы удалить ее из этой коллекции: %{collection_items_url}'
+      faq_link_text: FAQ Коллекций
+      more_info:
+        html: Более подробную информацию можно найти в %{faq_link}.
+        text: 'Более подробную информацию можно найти в нашем FAQ Коллекций: %{faq_url}'
+      subject:
+        anonymous: "[%{app_name}] Ваша работа теперь анонимна"
+        anonymous_unrevealed: "[%{app_name}] Ваша работа теперь скрыта и анонимна"
+        unrevealed: "[%{app_name}] Ваша работа теперь скрыта"
+      unrevealed_info: Скрытые работы нельзя найти по тегам, и они не отображаются
+        в списке ваших работ. При нажатии на ссылку работы пользователь будет уведомлен,
+        что работа скрыта, и не сможет увидеть ее содержания.
+    archivist_added_to_collection_notification:
+      approved_collection_items_page: Approved Collection Items (Одобренные предметы
+        коллекции)
+      archivist_notice: Поскольку хранители коллекции выступают в официальном качестве
+        архивариусов Open Doors (Открытых дверей), им разрешено добавлять ваши работы
+        в эту коллекцию, даже если у вас отключены приглашения в коллекции. Архивариусы
+        добавят произведение в коллекцию только в том случае, если оно было размещено
+        в импортируемом архиве.
+      removal_instructions:
+        html: Если вы желаете удалить свою работу из этой коллекции, посетите страницу
+          %{approved_items_link}.
+        text: Если вы желаете удалить свою работу из этой коллекции, посетите страницу
+          Approved Collection Items (Одобренные предметы коллекции) %{approved_items_url}.
+      subject: "[%{app_name}][%{collection_title}] Архивариус комитета Open Doors
+        (Открытые двери) добавил вашу работу в коллекцию"
+      work_added:
+        html: Хранители коллекции %{collection_link} добавили вашу работу %{work_link}
+          в свою коллекцию.
+        text: Хранители коллекции "%{collection_title}" (%{collection_url}) добавили
+          вашу работу "%{work_title}" (%{work_url} в свою коллекцию!
+    batch_subscription_notification:
+      chapter_summary: содержание главы
+      footer_note:
+        html: Вы получили это письмо, так как подписаны на %{subscription_link}. Перейдите
+          по ссылке, чтобы отписаться, если больше не хотите получать письма с обновлениями.
+        text: 'Вы получили это письмо, так как подписаны на %{subscription_link}.
+          Перейдите по ссылке, чтобы отписаться, если больше не хотите получать письма
+          с обновлениями: %{unsubscribe_url}'
+      preface:
+        anon:
+          chapter:
+            html: 'Аноним опубликовал новую главу в %{work_link_with_word_count}:'
+            text: 'Аноним опубликовал новую главу в %{work_title_with_word_count}:'
+          work:
+            backdated: 'Аноним опубликовал работу задним числом:'
+            new: 'Аноним опубликовал новую работу:'
+        named:
+          chapter:
+            html:
+              one: "%{creator_links} опубликовал(а) новую главу в %{work_link_with_word_count}:"
+              other: "%{creator_links} опубликовали новую главу в %{work_link_with_word_count}:"
+            text:
+              one: "%{creators} опубликовал(а) новую главу в %{work_title_with_word_count}:"
+              other: "%{creators} опубликовали новую главу в %{work_title_with_word_count}:"
+          work:
+            backdated:
+              html:
+                one: "%{creator_links} опубликовал(а) работу задним числом:"
+                other: "%{creator_links} опубликовали работу задним числом:"
+              text:
+                one: "%{creators} опубликовал(а) работу задним числом:"
+                other: "%{creators} опубликовали работу задним числом:"
+            new:
+              html:
+                one: "%{creator_links} опубликовал(а) новую работу:"
+                other: "%{creator_links} опубликовали новую работу:"
+              text:
+                one: "%{creators} опубликовал(а) новую работу:"
+                other: "%{creators} опубликовали новую работу:"
+      subject:
+        anon:
+          chapter:
+            multiple_entries: "[%{app_name}] Аноним опубликовал главу %{chapter_position}
+              работы %{work_title} %{more}"
+            one_entry: "[%{app_name}] Аноним опубликовал главу %{chapter_position}
+              работы %{work_title}"
+          series:
+            chapter:
+              multiple_entries: "[%{app_name}] Аноним опубликовал главу %{chapter_position}
+                работы %{work_title} в цикле %{series_title} %{more}"
+              one_entry: "[%{app_name}] Аноним опубликовал главу %{chapter_position}
+                работы %{work_title} в цикле %{series_title}"
+            work:
+              multiple_entries: "[%{app_name}] Аноним опубликовал работу %{work_title}
+                в цикле %{series_title} %{more}"
+              one_entry: "[%{app_name}] Аноним опубликовал работу %{work_title} в
+                цикле %{series_title}"
+        more:
+          one: и еще %{count}
+          other: и еще %{count}
+        named:
+          chapter:
+            multiple_entries:
+              one: "[%{app_name}] %{creators} опубликовал(а) главу %{chapter_position}
+                работы %{work_title} %{more}"
+              other: "[%{app_name}] %{creators} опубликовали главу %{chapter_position}
+                работы %{work_title} %{more}"
+            one_entry:
+              one: "[%{app_name}] %{creators} опубликовал(а) главу %{chapter_position}
+                работы %{work_title}"
+              other: "[%{app_name}] %{creators} опубликовали главу %{chapter_position}
+                работы %{work_title}"
+          series:
+            chapter:
+              multiple_entries:
+                one: "[%{app_name}] %{creators} опубликовал(а) главу %{chapter_position}
+                  работы %{work_title} в цикле %{series_title} %{more}"
+                other: "[%{app_name}] %{creators} опубликовали главу %{chapter_position}
+                  работы %{work_title} в цикле %{series_title} %{more}"
+              one_entry:
+                one: "[%{app_name}] %{creators} опубликовал(а) главу %{chapter_position}
+                  работы %{work_title} в цикле %{series_title}"
+                other: "[%{app_name}] %{creators} опубликовали главу %{chapter_position}
+                  работы %{work_title} в цикле %{series_title}"
+            work:
+              multiple_entries:
+                one: "[%{app_name}] %{creators} опубликовал(а) работу %{work_title}
+                  в цикле %{series_title} %{more}"
+                other: "[%{app_name}] %{creators} опубликовали работу %{work_title}
+                  в цикле %{series_title} %{more}"
+              one_entry:
+                one: "[%{app_name}] %{creators} опубликовал(а) работу %{work_title}
+                  в цикле %{series_title}"
+                other: "[%{app_name}] %{creators} опубликовали работу %{work_title}
+                  в цикле %{series_title}"
+          work:
+            multiple_entries:
+              one: "[%{app_name}] %{creators} опубликовал(а) %{work_title} %{more}"
+              other: "[%{app_name}] %{creators} опубликовали %{work_title} %{more}"
+            one_entry:
+              one: "[%{app_name}] %{creators} опубликовал(а) %{work_title}"
+              other: "[%{app_name}] %{creators} опубликовали %{work_title}"
+    challenge_assignment_notification:
+      any: Любой
+      assignment:
+        html: Вам было поручено выполнение следующей заявки челленджа %{link} на AO3!
+        text: Вам было поручено выполнение следующей заявки челленджа "%{collection_title}"
+          (%{collection_url}) на AO3!
+      description: Описание
+      due: Задание необходимо выполнить до
+      footer:
+        challenge_profile: профиль челленджа
+        html: Вы получили это письмо, потому что записались на участие в челлендже
+          %{title}. Чтобы узнать больше об этом челлендже и получить контактные данные
+          модераторов, пожалуйста, посетите %{challenge_profile_link}.
+        text: Вы получили это письмо, потому что записались на участие в челлендже
+          %{title} (%{url}).Чтобы узнать больше об этом челлендже и получить контактные
+          данные модераторов, пожалуйста, посетите %{challenge_profile_url}.
+      look_up:
+        html: Вы можете уточнить детали этого задания на %{your_assignments_link}.
+        text: Вы можете найти это задание на своей странице Assignments (Задания)
+          по адресу %{your_assignments_url}.
+        your_assignments: своей странице Assignments (Задания)
+      optional_tags: Дополнительные теги
+      prompt_url: URL заявки
+      prompts: Заявки
+      recipient: Получатель
+      recipient_missing: 'Отсутствует: свяжитесь с модератором!'
+      subject: "[%{app_name}][%{collection_title}] Ваше задание!"
+    change_email:
+      confirm_change:
+        html:
+          few: Если вы оставили этот запрос, то проверьте вашу почту %{unconfirmed_email}
+            в течение %{count} дней, чтобы подтвердить смену электронной почты. Если
+            вы не получили подтверждающего письма или у вас есть другие вопросы, пожалуйста
+            %{contact_support_link}.
+          many: Если вы оставили этот запрос, то проверьте вашу почту %{unconfirmed_email}
+            в течение %{count} дней, чтобы подтвердить смену электронной почты. Если
+            вы не получили подтверждающего письма или у вас есть другие вопросы, пожалуйста
+            %{contact_support_link}.
+          one: Если вы оставили этот запрос, то проверьте вашу почту %{unconfirmed_email}
+            в течение %{count} дня, чтобы подтвердить смену электронной почты. Если
+            вы не получили подтверждающего письма или у вас есть другие вопросы, пожалуйста
+            %{contact_support_link}.
+        text:
+          few: 'Если вы оставили этот запрос, то проверьте вашу почту %{unconfirmed_email}
+            в течение %{count} дней, чтобы подтвердить смену электронной почты. Если
+            вы не получили подтверждающего письма или у вас есть другие вопросы, пожалуйста,
+            свяжитесь с Поддержкой через форму: %{contact_support_link}.'
+          many: 'Если вы оставили этот запрос, то проверьте вашу почту %{unconfirmed_email}
+            в течение %{count} дней, чтобы подтвердить смену электронной почты. Если
+            вы не получили подтверждающего письма или у вас есть другие вопросы, пожалуйста,
+            свяжитесь с Поддержкой через форму: %{contact_support_link}.'
+          one: 'Если вы оставили этот запрос, то проверьте вашу почту %{unconfirmed_email}
+            в течение %{count} дня, чтобы подтвердить смену электронной почты. Если
+            вы не получили подтверждающего письма или у вас есть другие вопросы, пожалуйста,
+            свяжитесь с Поддержкой через форму: %{contact_support_link}.'
+      contact_policy_abuse: свяжитесь с комитетом Политики и Нарушений
+      contact_support: свяжитесь с Поддержкой
+      email_change_form: заполнить форму смены почты
+      made_request: Кто-то оставил запрос на смену электронной почты, привязанной
+        к вашему аккаунту на %{app_name}.
+      not_made_request:
+        html: Если этот запрос сделали не вы, то доступ к вашей учетной записи %{app_name}
+          могли получить третьи лица. Пожалуйста, %{reset_password_link} или %{contact_policy_abuse_link}.
+        text: 'Если этот запрос сделали не вы, то доступ к вашей учетной записи %{app_name}
+          могли получить третьи лица. Пожалуйста, немедленно измените ваш пароль по
+          ссылке %{reset_password_link} или свяжитесь с комитетом Политики и Нарушений
+          с помощью: %{contact_policy_abuse_link}.'
+      reset_password: немедленно измените ваш пароль
+      subject: "[%{app_name}] Запрос о смене почты"
+      wrong_email:
+        html: Если вы неправильно указали новый электронный адрес, то вам придется
+          еще раз %{email_change_form_link}.
+        text: 'Если вы неправильно указали новый электронный адрес, то вам придется
+          еще раз заполнить форму смены пароля: %{email_change_form_link}.'
+    change_username:
+      change_cooldown_html:
+        few: имена пользователей %{app_name} могут быть изменены только один раз каждые
+          %{count} дня. Вы сможете изменить свое имя пользователя еще раз %{date}.
+        many: имена пользователей %{app_name} могут быть изменены только один раз
+          каждые %{count} дней. Вы сможете изменить свое имя пользователя еще раз
+          %{date}.
+        one: имена пользователей %{app_name} могут быть изменены только один раз в
+          день. Вы сможете изменить свое имя пользователя еще раз %{date}.
+      changed_html: Имя пользователя вашей учетной записи %{app_name} %{old_username}
+        было изменено на %{new_username}.
+      contact_policy_abuse: свяжитесь с Комитетом по политике и нарушениям
+      contact_support: свяжитесь со Службой поддержки
+      did_not_make_change:
+        html: Если вы не вносили это изменение, кто-то другой мог получить доступ
+          к вашей учетной записи %{app_name}. Пожалуйста, %{reset_password_link} или
+          %{contact_policy_abuse_link}.
+        text: Если вы не вносили это изменение, кто-то другой мог получить доступ
+          к вашей учетной записи %{app_name}. Пожалуйста, сбросьте свой пароль (%{reset_password_link})
+          или свяжитесь с Комитетом по политике и нарушениям (%{contact_policy_abuse_link}).
+      effects:
+        html: Вы можете %{refer_faq_link}, чтобы узнать, как изменение имени пользователя
+          повлияет на вашу учетную запись. Если у вас возникнут технические проблемы,
+          например, если вы будете видеть свое старое имя пользователя в своих работах
+          или закладках через неделю, пожалуйста, %{contact_support_link}.
+        text: 'Вы можете ознакомиться с нашим разделом часто задаваемых вопросов,
+          чтобы узнать, как изменение имени пользователя повлияет на вашу учетную
+          запись: %{refer_faq_url}. Если у вас возникнут технические проблемы, например,
+          через неделю вы увидите свое старое имя пользователя в своих работах или
+          закладках, пожалуйста, свяжитесь со службой поддержки: %{contact_support_url}.'
+      refer_faq: ознакомиться с FAQ
+      reset_password: сбросьте пароль
+      subject: "[%{app_name}] Ваше имя пользователя было изменено"
+    claim_notification:
+      access:
+        contact_support: свяжитесь с Поддержкой АО3
+        html: В зависимости от архива ваши работы могли быть импортированы с доступом
+          только для зарегистрированных пользователей (чтобы они не появлялись в поиске
+          Google). В этом случае, если вы не решите сделать работы видимыми для всех,
+          открывать их смогут только пользователи, у которых есть аккаунт. Для помощи
+          с разблокировкой, удалением ваших работ или отказом от них, пожалуйста,
+          %{contact_support_link}.
+        text: В зависимости от архива ваши работы могли быть импортированы с доступом
+          только для зарегистрированных пользователей (чтобы они не попадали в поиск
+          Google). В этом случае, если вы не решите сделать работы видимыми для всех,
+          открывать их смогут только пользователи, у которых есть аккаунт. Для помощи
+          с разблокировкой, удалением ваших работ или отказом от них, пожалуйста,
+          свяжитесь с Поддержкой АО3 по ссылке %{support_url}.
+      email_tips: Если вы пишете нам, пожалуйста добавьте адреса с @transformativeworks.org
+        в белый список и проверяйте вашу папку Спам.
+      introduction:
+        ao3_name: Archive of Our Own – AO3 (Наш архив)
+        html: Вы получили это письмо, потому что ваши работы были в фанатском архиве,
+          перенесенном %{open_doors_name_link} в %{app_link}. Поскольку этот адрес
+          электронной почты связан с тем, который зарегистрирован в переносимом архиве,
+          соответствующие фан-работы (перечисленные ниже) были автоматически добавлены
+          в вашу учетную запись на AO3.
+        open_doors_name: проектом Open Doors (Открытые двери)
+        text: 'Вы получили это письмо, потому что ваши работы были в фанатском архиве,
+          перенесенном Open Doors (Открытыми дверями) (%{open_doors_url}) в Archive
+          of Our Own – AO3 (Наш архив): %{app_url}. Поскольку этот адрес электронной
+          почты связан с тем, который зарегистрирован в переносимом архиве, соответствующие
+          фан-работы (перечисленные ниже) были автоматически добавлены в вашу учетную
+          запись AO3.'
+      mistake:
+        contact_open_doors: Свяжитесь с Открытыми дверями
+        html: Если произошла ошибка и это не ваши работы, пожалуйста, не удаляйте
+          их! %{contact_open_doors_link} и мы во всем разберемся.
+        text: Если произошла ошибка и это не ваши работы, пожалуйста, не удаляйте
+          их! Свяжитесь с Открытыми дверями (%{open_doors_url}) и мы во всем разберемся.
+      more_info:
+        ao3_news: новостях АО3
+        contact_support: свяжитесь с Поддержкой АО3
+        faq_page: FAQ
+        html: Вы можете прочитать новости о недавних перемещениях архива в %{ao3_news_link}
+          и найти дополнительную информацию на странице Открытых дверей в разделе
+          %{faq_page_link} или в %{tutorial_page_link}. По другим вопросам, которые
+          не затронуты в FAQ или этом письме, пожалуйста, %{contact_support_link}.
+        text: Вы можете прочитать объявления о недавних перемещениях архива в новостях
+          АО3 (%{news_url}) и найти дополнительную информацию на странице FAQ Открытых
+          дверей (%{open_doors_faq_url}) или на странице руководств (%{open_doors_tutorial_url}).
+          По вопросам, не затронутым в FAQ, руководстве или этом письме, пожалуйста,
+          свяжитесь с Поддержкой АО3 по ссылке %{support_url}.
+        tutorial_page: руководстве
+      other_works:
+        contact_open_doors: свяжитесь с Открытыми дверями,
+        html: Если у вас есть другие работы в переносимом архиве с электронным адресом,
+          к которому у вас больше нет доступа, %{contact_open_doors_link} предоставив
+          любую информацию, которая может подтвердить вашу личность.
+        text: Если у вас есть другие работы в переносимом архиве с электронным адресом,
+          к которому у вас больше нет доступа, свяжитесь с Открытыми дверями, предоставив
+          любую информацию, которая может подтвердить вашу личность.
+      questions:
+        contact_support: свяжитесь с Поддержкой АО3
+        html: По другим вопросам, пожалуйста, %{contact_support_link}.
+        text: по другим вопросам, пожалуйста, свяжитесь с Поддержкой АО3 по ссылке
+          %{support_url}.
+      redirects:
+        faq: FAQ
+        html: Если вы уже загрузили копии этих работ и %{negation} использовали функцию
+          импорта из URL, на AO3 будет две версии одной и той же работы. Поскольку
+          на AO3 не допускается дублирование работ, пожалуйста, удалите одну из них.
+          Вы сами решаете, какую из версий оставить, однако, если вы удаляете копию,
+          импортированную Open Doors, задумайтесь о добавлении оставшейся работы в
+          коллекцию импортированного архива. По вопросам удаления работ или добавления
+          их в коллекции, обратитесь к разделу %{faq_link} на AO3.
+        negation: НЕ
+        text: 'Если вы уже загрузили копии этих работ и НЕ использовали функцию импорта
+          из URL, на AO3 будет две версии одной и той же работы. Поскольку на AO3
+          не допускается дублирование работ, пожалуйста, удалите одну из них. Вы сами
+          решаете, какую из версий оставить, однако, если вы удалите копию, импортированную
+          Open Doors, рассмотрите возможность добавления оставшейся работы в коллекцию
+          импортированного архива. По вопросам удаления работ или добавления их в
+          коллекции, обратитесь обратитесь к разделу FAQ на AO3: %{faq_url}.'
+      subject: "[%{app_name}] Работы загружены"
+      work_info:
+        html: "%{work_link} (%{fandom})"
+        text:
+          no_fandom: '- "%{work_title}" (%{work_url})'
+          with_fandom: '- "%{work_title}" (%{work_url}) (%{fandom})'
+      works_by: Эти работы были написаны с указанием почтового адреса %{email}
+    creatorship_notification_archivist:
+      explanation: Действуя в рамках своих официальных полномочий, архивариус Open
+        Doors (Открытых дверей) может добавить вас без предварительного запроса, даже
+        если у вас отключены приглашения к соавторству.
+      html:
+        creation: "%{creation_link} за авторством %{pseud_links}"
+        edit_chapter: отредактировать главу
+        edit_series: отредактировать цикл
+        edit_work: отредактировать работу
+        remove_chapter: Если вас добавили по ошибке или если вы не хотите быть указаны
+          автором, вы можете %{edit_chapter_link}, чтобы убрать себя из списка авторов.
+        remove_series: Если вас добавили по ошибке или если вы не хотите быть указаны
+          автором, вы можете %{edit_series_link}, чтобы убрать себя из списка авторов.
+        remove_work: Если вас добавили по ошибке или если вы не хотите быть указаны
+          автором, вы можете %{edit_work_link}, чтобы убрать себя из списка авторов.
+      intro_chapter: 'Пользователь %{archivist} добавил ваш псевдоним %{pseud} соавтором
+        к следующей главе:'
+      intro_series: 'Пользователь %{archivist} добавил ваш псевдоним %{pseud} соавтором
+        к следующему циклу работ:'
+      intro_work: 'Пользователь %{archivist} добавил ваш псевдоним %{pseud} соавтором
+        к следующей работе:'
+      subject: "[%{app_name}] Архивариус добавил вас соавтором"
+      text:
+        creation: "%{title} (%{url}) за авторством %{pseuds}"
+        remove_chapter: 'Если вас добавили по ошибке или если вы не хотите быть указаны
+          автором, вы можете отредактировать главу, чтобы убрать себя из списка авторов:
+          %{url}'
+        remove_series: 'Если вас добавили по ошибке или если вы не хотите быть указаны
+          автором, вы можете отредактировать цикл, чтобы убрать себя из списка авторов:
+          %{url}'
+        remove_work: 'Если вас добавили по ошибке или вы не не хотите быть указаны
+          соавтором, вы можете отредактировать работу, чтобы убрать себя из списка
+          авторов: %{url}'
+    creatorship_notification:
+      explanation: Если вы указаны как соавтор для работы, вас могут добавить в соавторы
+        следующих глав в независимости от ваших настроек. Вы также будете указаны
+        как соавтор к любому циклу, которому принадлежит эта работа.
+      html:
+        creation: "%{creation_link} за авторством %{pseud_links}"
+        edit_chapter: отредактировать главу
+        edit_series: отредактировать цикл
+        remove_chapter: Если вы были добавлены по ошибке или вы не хотите быть соавтором,
+          вы можете %{edit_chapter_link}, чтобы убрать соавторство.
+        remove_series: Если вы были добавлены по ошибке или вы не хотите быть соавтором,
+          вы можете %{edit_series_link}, чтобы убрать соавторство.
+      intro_chapter: 'Пользователь %{adding_user} предложил указать ваш псевдоним
+        %{pseud} в качестве соавтора следующей работы:'
+      intro_series: 'Пользователь %{adding_user} предложил указать ваш псевдоним %{pseud}
+        в качестве соавтора следующего цикла:'
+      subject: "[%{app_name}] Вам предложили соавторство"
+      text:
+        creation: "%{title} (%{url}) за авторством %{pseuds}"
+        remove_chapter: 'Если вы были добавлены по ошибке или вы не хотите быть автором,
+          вы можете отредактировать главу, чтобы убрать авторство: %{url}'
+        remove_series: 'Если вы были добавлены по ошибке или вы не хотите быть автором,
+          вы можете отредактировать цикл, чтобы убрать авторство: %{url}'
+    creatorship_request:
+      html:
+        creation: "%{creation_link} за авторством %{pseud_links}"
+        instructions: Вы можете принять или отклонить этот запрос на странице %{page_name}
+        page_name: Co-Creator Requests (Запросы на соавторство)
+      intro_chapter: 'Пользователь %{inviting_user} предлагает включить ваш псевдоним
+        %{pseud} в список соавторов следующей главы:'
+      intro_series: 'Пользователь %{inviting_user} предлагает включить ваш псевдоним
+        %{pseud} в список соавторов следующего цикла работ:'
+      intro_work: 'Пользователь %{inviting_user} предлагает включить ваш псевдоним
+        %{pseud} в список соавторов следующей работы:'
+      subject: "[%{app_name}] Запрос на соавторство"
+      text:
+        creation: "%{title} (%{url}) за авторством %{pseuds}"
+        instructions: 'Вы можете принять или отклонить этот запрос на странице Co-Creator
+          Requests (Запросы на соавторство): %{url}'
+    delete_work_notification:
+      attachment: В приложении - копия вашей работы для ознакомления.
+      deleted_other:
+        html: Ваша работа %{title} была удалена по запросу %{pseud}.
+        text: Ваша работа "%{title}" была удалена по запросу %{pseud}.
+      deleted_yourself:
+        html: Ваша работа %{title} была удалена по вашему запросу.
+        text: Ваша работа "%{title}" была удалена по вашему запросу.
+      questions:
+        html: Если у вас есть вопросы, пожалуйста %{support}.
+        text: Если у вас есть вопросы, пожалуйста %{support} (%{url}).
+      subject: "[%{app_name}] Ваша работа была удалена"
+      support: свяжитесь с Поддержкой
+    invited_to_collection_notification:
+      approve:
+        collection_items_page: страницу Collection Items (Элементы Коллекции)
+        html: Чтобы одобрить или отклонить этот запрос, пожалуйста, посетите %{collection_items_page_link}.
+        text: 'Чтобы одобрить или отклонить этот запрос, пожалуйста, посетите страницу
+          Collection Items (Элементы Коллекции): %{collection_items_page_url}.'
+      subject: "[%{app_name}][%{collection_title}] Запрос на добавление работы в коллекцию"
+      would_like_to_include:
+        html: Хранители коллекции %{collection_link} хотят включить вашу работу %{work_link}
+          в свою коллекцию!
+        text: Хранители коллекции "%{collection_title}" (%{collection_url}) хотят
+          включить вашу работу "%{work_title}" (%{work_url}) в свою коллекцию!
+    prompter_notification:
+      a_response_to_your_prompt:
+        collection:
+          html: Ответ на вашу заявку опубликован в %{collection_link} коллекции на
+            АО3!
+          text: Ответ на вашу заявку опубликован в коллекции "%{collection_title}"
+            (%{collection_url}) на АО3!
+        no_collection: Ответ на вашу заявку опубликован на АО3!
+      subject: "[%{app_name}] Ответ на вашу заявку"
+    recipient_notification:
+      collection:
+        html: Подарочная работа для вас была опубликована в коллекции %{collection_link}
+          на AO3!
+        text: Подарочная работа для вас была опубликована в коллекции "%{collection_title}"
+          (%{collection_url}) на AO3!
+      no_collection: Для вас была опубликована подарочная работа на AO3!
+      subject:
+        collection: "[%{app_name}][%{collection_title}] Подарочная работа для вас
+          от %{collection_title}"
+        no_collection: "[%{app_name}] Подарок для вас"
+    related_work_notification:
+      anonymous: анонимного автора
+      approve:
+        html: Подтвердите привязку, чтобы ссылка на эту работу появилась в вашей.
+        text: 'Подтвердите привязку, чтобы ссылка на эту работу появилась в вашей:
+          %{related_work_url}'
+      can_come_back: "(Если передумаете, можете вернуться на эту страницу.)"
+      subject: "[%{app_name}] Уведомление о привязке работы"
+      work_listed:
+        html: Ваша работа %{work_link} была указана в качестве вдохновения для работы
+          %{related_work_link} %{work_creators}.
+        text: Ваша работа "%{work_title}" (%{work_url}) была указана в качестве вдохновения
+          для работы "%{related_work_title}" (%{related_work_url}) %{work_creators}.
+  users:
+    mailer:
+      confirmation_instructions:
+        confirm_by:
+          html: Если вы не подтвердите ваш запрос до %{date}, действие ссылки в этом
+            письме истечет и вам придется %{email_change_form_link} снова.
+          text: Если вы не подтвердите ваш запрос до %{date}, действие ссылки в этом
+            письме истечет и вам придется заново подать запрос на изменение адреса
+            электронной почты %{email_change_form_url}.
+        confirm_email_change: подтвердите смену вашей электронной почты
+        did_not_make_request: Если вы не делали этот запрос, вы можете спокойно проигнорировать
+          и удалить это письмо. Кто-то другой мог ошибочно ввести ваш адрес электронной
+          почты.
+        email_change_form: отправьте форму изменения адреса электронной почты
+        made_request:
+          html:
+            few: Если этот запрос отправили вы, пожалуйста, войдите в аккаунт и %{confirm_email_change_link}
+              в течение %{count} дней.
+            many: Если этот запрос отправили вы, пожалуйста, войдите в аккаунт и %{confirm_email_change_link}
+              в течение %{count} дней.
+            one: Если этот запрос отправили вы, пожалуйста, войдите в аккаунт и %{confirm_email_change_link}
+              в течение %{count} дня.
+          text:
+            few: Если этот запрос отправили вы, пожалуйста, войдите в аккаунт и %{confirm_email_change_url}
+              в течение %{count} дней.
+            many: Если этот запрос отправили вы, пожалуйста, войдите в аккаунт и %{confirm_email_change_url}
+              в течение %{count} дней.
+            one: Если этот запрос отправили вы, пожалуйста, войдите в аккаунт и %{confirm_email_change_url}
+              в течение %{count} дня.
+        request_to_change_email_html: Кто-то отправил запрос на смену электронной
+          почты, связанной с %{app_name} аккаунтом %{username} на этот адрес.
+        subject: "[%{app_name}] Подтверждение изменения вашей электронной почты"
+      password_change:
+        changed: Пароль для вашего аккаунта %{app_name} был изменен %{date}.
+        did_not_make_change:
+          contact_policy_abuse: обратитесь в комитет Политики и Нарушений
+          html: Если смену пароля инициировали не вы, значит доступ к вашему аккаунту
+            %{app_name} могли получить третьи лица. Пожалуйста, %{reset_password_link}
+            или %{contact_policy_abuse_link}.
+          reset_password: измените ваш пароль
+          text: 'Если смену пароля инициировали не вы, значит доступ к вашему аккаунту
+            %{app_name} могли получить третьи лица. Пожалуйста, немедленно измените
+            ваш пароль (%{reset_password_url}) или свяжитесь с комитетом Политики
+            и Нарушений: %{contact_policy_abuse_url}.'
+        made_change:
+          contact_support: связаться с Поддержкой
+          html: Если это вы изменили пароль, вы можете %{login_link} или %{reset_password_link},
+            если вы забыли его. Если у вас возникли технические неполадки, вы можете
+            %{contact_support_link}.
+          login: зайти, используя этот пароль
+          reset_password: установить новый пароль
+          text: 'Если это вы изменили пароль, вы можете зайти, используя этот пароль
+            (%{login_url}) или изменить его снова, если вы его забыли (%{reset_password_url}).
+            Если у вас возникли технические неполадки, пожалуйста, обратитесь в Поддержку:
+            %{contact_support_url}'
+        subject: "[%{app_name}] Ваш пароль был изменен"
+      reset_password_instructions:
+        change_your_password: сменить пароль
+        choose_new_password_imperative: перейдите по ссылке, чтобы сменить пароль
+        choose_new_password_modal: перейти по ссылке, чтобы сменить пароль
+        contact_policy_abuse: свяжитесь с Поддержкой и Нарушениями
+        contact_policy_abuse_instructions:
+          html: Если у вас есть причины полагать, что у кого-то есть доступ к вашему
+            аккаунту %{app_name} , пожалуйста %{contact_policy_abuse_link} и предоставьте
+            всю необходимую информацию.
+          text: 'Если у вас есть причины полагать, что у кого-то есть доступ к вашему
+            аккаунту %{app_name}, пожалуйста, свяжитесь с Поддержкой и Нарушениями
+            и предоставьте всю необходимую информацию: %{contact_policy_abuse_url}.'
+        contact_support: обратитесь за помощью в Службу Поддержки
+        ignore_if_not_requested:
+          html: "%{safely_ignore_bold} Возможно, кто-то ввел ваш почтовый адрес по
+            ошибке."
+          safely_ignore: Если вы не запрашивали сброс пароля, вы можете просто проигнорировать
+            и удалить это письмо.
+          text: Если вы не запрашивали сброс пароля, вы можете просто проигнорировать
+            и удалить это письмо. Возможно, кто-то ввел ваш почтовый адрес по ошибке.
+        instructions:
+          html: "%{intro_bold} Если срок действия ссылки истек, %{new_password_reset_link}.
+            Если у вас возникли технические неполадки, подождите пару часов и попробуйте
+            снова. Если прошло более суток, %{contact_support_link}."
+          intro:
+            few: Если запрос сделали вы, пожалуйста, %{choose_new_password_link_imperative}
+              в течение %{count} дней.
+            many: Если запрос сделали вы, пожалуйста, %{choose_new_password_link_imperative}
+              в течение %{count} дней.
+            one: Если запрос сделали вы, пожалуйста, %{choose_new_password_link_imperative}
+              в течение %{count} дня.
+          text:
+            few: 'Если запрос сделали вы, пожалуйста, в течение %{count} дней перейдите
+              по ссылке, чтобы сменить пароль: %{choose_new_password_url}. Если срок
+              действия ссылки истек, вам придется запросить сброс пароля заново: %{new_password_reset_url}.
+              Если у вас возникли технические неполадки, пожалуйста, подождите пару
+              часов и попробуйте снова. Если прошло более суток, обратитесь за помощью
+              в Службу Поддержки: %{contact_support_url}.'
+            many: 'Если запрос сделали вы, пожалуйста, в течение %{count} дней перейдите
+              по ссылке, чтобы сменить пароль: %{choose_new_password_url}. Если срок
+              действия ссылки истек, вам придется запросить сброс пароля заново: %{new_password_reset_url}.
+              Если у вас возникли технические неполадки, пожалуйста, подождите пару
+              часов и попробуйте снова. Если прошло более суток, обратитесь за помощью
+              в Службу Поддержки: %{contact_support_url}.'
+            one: 'Если запрос сделали вы, пожалуйста, в течение %{count} дня перейдите
+              по ссылке, чтобы сменить пароль: %{choose_new_password_url}. Если срок
+              действия ссылки истек, вам придется запросить сброс пароля заново: %{new_password_reset_url}.
+              Если у вас возникли технические неполадки, пожалуйста, подождите пару
+              часов и попробуйте снова. Если прошло более суток, обратитесь за помощью
+              в Службу Поддержки: %{contact_support_url}.'
+        intro: Кто-то запросил сброс пароля для вашей учетной записи %{app_name}.
+        new_password_reset: запросите сброс пароля заново
+        reset_emails_clarification:
+          html: То, что вы получили это письмо, не означает, что ваш аккаунт %{app_name}
+            в опасности. Если доступ к вашему почтовому ящику есть только у вас, вашей
+            учетной записи %{app_name} ничего не угрожает, и ваш пароль не поменяется
+            только из-за получения данного письма. Однако, вы все равно можете %{choose_new_password_link_modal}
+            или войти в аккаунт и %{change_your_password_link}, в таком случае будут
+            прекращены все сеансы входа в вашу учетную запись на всех устройствах.
+          text: То, что вы получили это письмо, не означает, что ваш аккаунт %{app_name}
+            в опасности. Если доступ к вашему почтовому ящику есть только у вас, вашей
+            учетной записи %{app_name} ничего не угрожает, и ваш пароль не поменяется
+            только из-за получения данного письма. Однако, вы все равно можете перейти
+            по ссылке, чтобы выбрать новый пароль, (%{choose_new_password_url}) или
+            войти в аккаунт и сменить пароль %{change_your_password_url}. В таком
+            случае будут прекращены все сеансы входа в вашу учетную запись на всех
+            устройствах.
+        subject: "[%{app_name}] Сброс пароля"
